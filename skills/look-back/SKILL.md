@@ -19,7 +19,9 @@ Then ask once, with the picker if there is one, word for word:
 - Pick a window · You give the dates, projects, assistants or a topic.
 - I'll paste them · You paste or point to exported chats; nothing else is read.
 
-If a saved report exists in `.dev-mentor/look-back/` (or `~/.dev-mentor/look-back/` for all projects), default the window to "since the last report". State the scope back in one line, with what you found: *"Reading 41 T3 Code and 12 Claude Code chats from `shop`, Oct 27 – Nov 26."* Never widen it silently, and skip this conversation, subagent or child threads, and scheduled or automated runs.
+If a saved report exists in `.dev-mentor/look-back/` (or `~/.dev-mentor/look-back/` for all projects), start the window the day after that report's `date`, so no chat is counted in two reports. If they ran the last look-back somewhere this session can't see (another machine, another assistant), ask for that report's path or text and use it the same way. A window they pick that reaches back before the last report is fine: say so, and keep the older chats out of the new counts (see step 5).
+
+State the scope back in one line, with what you found: *"Reading 41 T3 Code and 12 Claude Code chats from `shop`, Nov 27 – Dec 10 (since your last report)."* Never widen it silently, and skip this conversation, subagent or child threads, and scheduled or automated runs.
 
 Open databases read-only (`sqlite3 -readonly`) and copy nothing out of them.
 
@@ -71,7 +73,7 @@ One report in three groups, most repeated first, at most five per group (say how
 > 1. **Running a single test** · 5 chats, Oct 3 – Nov 20 · *"how do I just run the one test again"* → **Learn it:** a short `explain` of the test filter in this repo, plus a learning-log entry. ~10 min.
 >
 > **Keeps correcting · 2 patterns**
-> 1. **Starting on the default branch** · 4 chats · *"make a worktree first"* → Already line 1 of `~/.config/opencode/AGENTS.md`, broken in 3 chats → **Change it:** a pre-commit hook in `shop` that refuses `main`. ~15 min.
+> 1. **Starting on the default branch** · still here · 2 chats since Nov 26 (4 before) · *"make a worktree first"* → Already line 1 of `~/.config/opencode/AGENTS.md`, and last time's fix wasn't applied → **Change it:** a pre-commit hook in `shop` that refuses `main`. ~15 min.
 >
 > **How you work**
 > - You ask *why* before *how* in most chats → `explain` could open with the reason. Setting: none needed.
@@ -80,17 +82,40 @@ Each item names the exact file or setting it would change and a time estimate. T
 
 **Apply** · What should the AI do with these?
 - Pick items · You choose which ones to apply.
-- Save the report · Saved as `look-back/<date>.md` in `.dev-mentor`; nothing else changes.
+- Save the report · Saved as `<date>.md` in the look-back folder; nothing else changes.
 - Start a lesson · Begin the top learning item now.
 - Nothing · Leave everything as it is.
 
-Reports for one project go in that project's `.dev-mentor/look-back/`; reports across all projects go in `~/.dev-mentor/look-back/`, since they hold other projects' context. Change nothing before they choose. A saved report gets `status: read` in its frontmatter, since they've seen it. Settings follow mentor-style (**Changing a setting**). Edit instructions files and skills only in the person's own copy, never inside an installed plugin's cache, and say which file you changed. A learning item starts the `learn` or `explain` skill; call the Skill tool with that name.
+Reports for one project go in that project's `.dev-mentor/look-back/`; reports across all projects go in `~/.dev-mentor/look-back/`, since they hold other projects' context. Change nothing before they choose. A saved report gets this frontmatter, since they've seen it:
+
+```yaml
+date: 2026-12-10
+status: read
+scope: this project · Nov 27 – Dec 10
+since: 2026-11-26
+applied: []
+```
+
+`since` is the date of the report this one follows (leave it out for a first report). `applied` lists each fix they picked, once it's done, as `<pattern> → <what changed, and where>`, e.g. `simpler → level mid → junior in ~/.dev-mentor/profile.md`. Update the saved report when an item is applied later in the conversation. An empty list means nothing was applied.
+
+Settings follow mentor-style (**Changing a setting**). Edit instructions files and skills only in the person's own copy, never inside an installed plugin's cache, and say which file you changed. A learning item starts the `learn` or `explain` skill; call the Skill tool with that name.
 
 ## 5. Track progress
 
 Saved reports make the next look-back better. Offer to add each learning item to the person's learning log: call the Skill tool with "mentor" and say `save note`, which owns the entry format and destination. Use **Seen in: 5 chats, Oct 3 – Nov 20** as the situation and source.
 
-Next time, compare with the last report: a pattern that stopped appearing is a win; show it as `✓ Stopped asking: running a single test`, and offer to move that entry's progress on (`explained → tried with help → repeated solo → used on a different task`). Progress is measured by reuse, not by memory.
+Next time, read the last report before reporting, and give every pattern one of three states. Count only chats dated after that report:
+
+- **New:** not in the last report.
+- **Still here:** in the last report, and seen again since. Show both counts: `Still here · 2 chats since Nov 26 (3 before)`. A pattern from the last report with no chats since is not still here, however many it had before.
+- **Stopped:** in the last report, none since. This is a win: show it as `✓ Stopped asking: running a single test`, and offer to move that entry's progress on (`explained → tried with help → repeated solo → used on a different task`). Progress is measured by reuse, not by memory.
+
+Put **Still here** patterns first in their group, and read the last report's `applied` list to choose the fix:
+
+- **The fix was never applied:** offer the same fix again, first, and say so: *"Still here, and last time's fix wasn't applied: `always show: diagram`. Apply it now?"*
+- **The fix was applied and the pattern continued:** that fix didn't work. Go one step more structural in the step 3 table (a sentence in an instructions file → a check; a lesson → a script or setting), and say what was tried.
+
+One count across both reports needs two or more chats; a pattern with one chat before the last report and one since is **New**, with both dates shown.
 
 ## 6. Let it run on its own
 

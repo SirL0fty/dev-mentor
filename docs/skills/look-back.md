@@ -20,5 +20,7 @@ You don't have to wait for it: during any lesson, Dev Mentor fixes a correction 
 - Every pattern appears in at least two separate chats, with the count, dates and one short quote. Secrets and tokens are redacted.
 - Repeated questions come first and lead to a lesson; repeated corrections lead to the most lasting fix (a setting or check before a sentence in `AGENTS.md`). A rule that's already written but still broken is proposed as a check, not repeated.
 - Nothing is edited before you choose. Settings changes are logged in `settings-history.md`; instruction and skill edits go to your own copy, never an installed plugin's cache.
-- A second run shows patterns that stopped appearing as wins (`✓ Stopped asking: …`).
+- A second run starts the day after the last report, so no chat is counted twice. If the last report is on another machine, it asks for it.
+- On a second run every pattern is marked new, still here (with the count since the last report and the count before) or stopped (`✓ Stopped asking: …`). A pattern with no chats since the last report is never shown as still here.
+- A saved report lists what was applied. A pattern that's still here with its fix never applied is offered first, with the same fix; one whose fix was applied gets a more structural fix.
 - `look back monthly` creates a scheduled run only if your assistant has a scheduler, and says so with its ID; otherwise it says there isn't one. Scheduled runs use the scope you agreed, ask nothing, save a report marked unread, and change nothing. `stop looking back` cancels it.
