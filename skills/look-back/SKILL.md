@@ -59,6 +59,7 @@ Prefer structure over more words: a setting, script or check works every time; a
 | Keeps asking a concept | A `learn` lesson, plus a learning-log entry | "DynamoDB indexes in 4 chats → 15-min lesson using your `orders` table" |
 | Keeps asking a how-to in one repo | A script or named command they can rerun, then an `explain` of it | "Running one test in 5 chats → `bun test -t <name>`, explained once" |
 | Keeps correcting tone or depth | One Dev Mentor setting | "'Simpler' in 6 chats → level `mid` → `junior`" |
+| Keeps asking for the same shape of answer (a diagram, console steps) | The **always show** setting; if Dev Mentor has no value for that shape, one line in their global instructions file | "'Draw it out' in 3 chats → `always show: diagram`" |
 | Keeps correcting behaviour in one repo | A check first (lint rule, test, CI step); otherwise one line in that repo's `AGENTS.md` | "Edits on `main` in 3 chats → pre-commit hook that refuses the default branch" |
 | Keeps correcting behaviour everywhere | One line in the global `AGENTS.md` or `CLAUDE.md`, or a skill edit | "Asks for a Jira-named branch in 7 chats" |
 | A skill should have run but didn't | A sharper description for that skill | "Said 'is this right?' 3 times and `challenge` never ran" |

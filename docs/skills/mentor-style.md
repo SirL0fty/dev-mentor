@@ -62,3 +62,5 @@ You never call it yourself. Every Dev Mentor skill loads it before its first rep
 - File links are absolute paths in the confirmed checkout (`/Users/you/code/shop-PROJ-123/src/items.ts`), never relative, and switch to the new path if the checkout changes.
 - A design question ("how should we store X?") never ends at "use DynamoDB": the answer includes a proposed design, labelled proposed, with every query from the question walked through it.
 - Opening an IDE says "sent the open request", not "opened", until you confirm.
+- With `always show: diagram` saved, an explanation of a multi-step flow includes its map without being asked; with `console steps`, a cloud command comes with its click path. With neither, they appear only when you ask.
+- Say `draw it` twice in one conversation: the second time it also offers to always show a diagram, once, and changes nothing unless you say yes. The change is logged in `settings-history.md` like any other.

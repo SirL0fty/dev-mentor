@@ -51,6 +51,7 @@ On first use, `mentor` asks a few quick setup questions (about a minute). If you
 | **Output** | write code · Markdown spec · OpenSpec change | `build spec`, `change output` |
 | **ADHD mode** | off · on | `ADHD mode on`, `ADHD mode off` |
 | **Save prompts** | on · off: offers to save a moment worth keeping to your learning log | `save prompts off`, `stop asking` |
+| **Always show** | optional: a diagram of every flow or change · console steps beside every cloud command | `always draw it`, `always show console steps`, `stop always showing diagrams` |
 | **Standards** | optional: a folder or link to your team's coding standards (an Obsidian vault works), cited when reviewing a diff | add `standards: <path>` to your profile |
 | **Debate models** | the three models `devils-advocate` uses, plus a reasoning effort | `set up debate models` |
 | **Export** | where lesson notes go: Notion · Obsidian · Markdown folder | `export lesson` asks the first time |

@@ -24,3 +24,4 @@ You don't have to wait for it: during any lesson, Dev Mentor fixes a correction 
 - On a second run every pattern is marked new, still here (with the count since the last report and the count before) or stopped (`✓ Stopped asking: …`). A pattern with no chats since the last report is never shown as still here.
 - A saved report lists what was applied. A pattern that's still here with its fix never applied is offered first, with the same fix; one whose fix was applied gets a more structural fix.
 - `look back monthly` creates a scheduled run only if your assistant has a scheduler, and says so with its ID; otherwise it says there isn't one. Scheduled runs use the scope you agreed, ask nothing, save a report marked unread, and change nothing. `stop looking back` cancels it.
+- A repeated request for a shape of answer (a diagram, console steps) is routed to the **always show** setting, not to a new guide file or a lesson.

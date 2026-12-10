@@ -137,6 +137,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
   > | Build | AI shows, I copy (`build: copy`) | Choose each time · I write, AI guides · AI shows, I copy · AI writes, explains · Markdown spec · OpenSpec change | all projects |
   > | ADHD mode | On (`adhd: on`) | On · Off | all projects |
   > | Save prompts | On (`save prompts: on`) | On · Off | not saved |
+  > | Always show | Diagram (`always show: diagram`) | Diagram · Console steps · nothing | all projects |
   > | Standards | not set | a folder or link to your coding standards | — |
   > | Debate models | claude-opus-5-5 · sol-6.1 · gemini-4-argon | `set up debate models` | all projects |
   > | Debate effort | high | max · xhigh · high · medium | all projects |
@@ -152,7 +153,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
 
   Then ask only the setup question(s) for that choice (Everything asks them all), with the same labels and descriptions as onboarding. The picker's "Other" box, or a reply like "nothing", leaves everything as it is. Without a picker, end the card with: *"Say `change tone`, `change build`… or `change everything`."*
 - **Only change what they pick**, and log every change: both rules are in mentor-style (**Changing a setting**).
-- **`change <setting>`** jumps straight to that one setup question: `change experience`, `change tone`, `change pace`, `change build`, `change output`, `change ADHD mode`, `change save prompts`. `change everything` (or `change settings`) runs the full setup again.
+- **`change <setting>`** jumps straight to that one setup question: `change experience`, `change tone`, `change pace`, `change build`, `change output`, `change ADHD mode`, `change save prompts`, `change always show`. `change everything` (or `change settings`) runs the full setup again. `change always show` has no setup question: show the two values with what each does, and ask which to turn on or off.
 - **Quick commands** (`warmer`, `faster`, `ADHD mode on`…) change a setting without any questions.
 - **Pick up where you were:** once the change is saved (or they chose not to save), confirm it in one line, then show the card they were on before `settings` **again, rewritten in the new settings**, and wait for them as before. Don't move to the next step, and don't repeat the settings card. If no lesson was active, return to whatever you were doing before, or to step 2.
 - **Saving:** after any change, update just that line in the file it came from: the project file if it sets that line, otherwise `~/.dev-mentor/profile.md`. Never copy the other settings into the project file. Confirm in one line naming the file and the one change (*"Saved to ~/.dev-mentor/profile.md: tone is now balanced (was direct)."*). If both files exist and differ, the settings card shows which lines come from the project file. If there's no profile yet, ask the **Save** question above once. `save for this project` or `save globally` moves the current settings to that file. Per-step overrides like `you do this one` are never saved.
@@ -176,6 +177,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
   build: ask
   adhd: off
   save prompts: on
+  always show: diagram, console steps
   debate models: claude-opus-5-5, sol-6.1, <a third model>
   debate effort: high
   debate sharing: yes
@@ -183,7 +185,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
   standards: ~/Notes/Coding Standards
   ```
 
-  It lives in `~/.dev-mentor/profile.md` for every project, or in the project's `.dev-mentor/profile.md` to override lines for that project only. `warmth` is the line for tone. The `debate` lines are optional and only used by `devils-advocate`; `debate sharing: yes` lets a debate send this project's code and docs to other models' providers without asking, and is only ever read from or written to the project file. `standards` is optional: a folder or link to the person's coding standards, cited by the review lenses in `review` and `coach`. `set up debate models` lists the models this assistant can actually reach and helps pick three from different families.
+  It lives in `~/.dev-mentor/profile.md` for every project, or in the project's `.dev-mentor/profile.md` to override lines for that project only. `warmth` is the line for tone. `always show` is optional; mentor-style says what each value does. The `debate` lines are optional and only used by `devils-advocate`; `debate sharing: yes` lets a debate send this project's code and docs to other models' providers without asking, and is only ever read from or written to the project file. `standards` is optional: a folder or link to the person's coding standards, cited by the review lenses in `review` and `coach`. `set up debate models` lists the models this assistant can actually reach and helps pick three from different families.
 
 ### Saved lessons
 
