@@ -32,3 +32,4 @@ Update all of these in the same change:
 1. `bun install` once, then `bun run check`. Fix every ✗. Use the Bun version in `package.json` (`packageManager`): an older Bun can't read `bun.lock`.
 2. `bunx changeset`, with one user-facing line. Never edit version numbers or `CHANGELOG.md` by hand; the Release workflow does both.
 3. Try the relevant **It's working if** items from the skill's guide in a fresh session. Run `scripts/link-skills.sh` first so your assistant uses this checkout.
+4. If a skill's behaviour changed, run `bun run behaviour` and add a case to `evals/cases/` for the new **It's working if** item (see `CONTRIBUTING.md`).

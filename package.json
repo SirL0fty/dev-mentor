@@ -11,6 +11,7 @@
   "type": "module",
   "scripts": {
     "check": "bun scripts/check.mjs",
+    "behaviour": "bun scripts/behaviour.mjs",
     "changeset": "changeset",
     "version": "changeset version && bun scripts/sync-version.mjs"
   },

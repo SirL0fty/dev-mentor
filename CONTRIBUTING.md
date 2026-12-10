@@ -10,6 +10,8 @@ skills/<name>/references/       only for long, rarely needed detail
 skills/<name>/agents/openai.yaml  display name for Codex / ChatGPT
 docs/skills/<name>.md           guide per skill, ending in "It's working if"
 scripts/check.mjs               repo checks (CI runs this)
+scripts/behaviour.mjs           behaviour checks against a model (run by hand)
+evals/cases/<name>.md           one behaviour case each
 scripts/sync-version.mjs        copies the version into the plugin manifests
 scripts/link-skills.sh          live-test your checkout in your assistant
 .changeset/                     pending release notes
@@ -37,6 +39,37 @@ scripts/link-skills.sh --unlink
 ```
 
 That removes the links and restores the installed copies. Don't run `npx skills update` while linked: it would write through the links into your checkout.
+
+## Behaviour checks
+
+`bun run check` checks the files' shape. `bun run behaviour` checks what a model does with them: each case in `evals/cases/` loads mentor-style and the skills it names, sends the person's message to a model, and checks the reply against patterns.
+
+```bash
+bun run behaviour --dry               # prompt size per case; no model call
+bun run behaviour --case coach-no-git # one case
+bun run behaviour                     # every case
+```
+
+It uses the Anthropic API when `ANTHROPIC_API_KEY` is set (model from `BEHAVIOUR_MODEL`, default `claude-sonnet-5-5`), otherwise the `claude` CLI if it's installed. Every run costs model usage, and a model can word things differently from run to run, so it's manual: run it when you change how a skill behaves, not on every push. Maintainers can also run it from the **Behaviour** workflow in GitHub Actions.
+
+**Adding a case.** Take one **It's working if** bullet from a guide and write `evals/cases/<name>.md`:
+
+```markdown
+---
+name: coach-no-git
+# the guide bullet this checks
+skills: [coach]
+profile: |
+  level: vibe
+must:
+  - 'No Git yet'
+must_not:
+  - 'git worktree add'
+---
+Help me add a dark mode toggle. It's in /Users/sam/code/recipes, which has no Git.
+```
+
+`skills` are loaded after mentor-style, with the `references/` files they link. `profile` is shown as the person's saved settings. Patterns are case-insensitive regular expressions: match a key phrase the skill gives word for word, not a whole sentence. For an earlier exchange, write turns under `## Person` and `## AI` headings, ending with `## Person`. If a case fails, read the reply before changing the pattern: a skill whose text a model misreads is the finding.
 
 ## Before opening a PR
 
