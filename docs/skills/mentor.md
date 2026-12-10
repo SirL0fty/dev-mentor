@@ -33,3 +33,5 @@ Say `use mentor`, or ask for help without naming a skill. Reach for it when you 
 - `delete lesson <name>` asks you to confirm before removing that one file.
 - `reset settings` → *Back to defaults* also resets save prompts and always show, and keeps your standards, export, debate lines and saved lessons.
 - `change save prompts` asks On · Off straight away. On the settings card, an unsaved default shows as `On (default)`, not as a saved line.
+- `export settings` shows one block of your global settings, leaving out `export`, a local `standards` folder and `accepted project profiles`, and never a project profile. It asks once whether to add your newest all-projects look-back report (default no, since it holds quotes from your chats).
+- `import settings` with that block shows each change as before → after and changes nothing until you pick **Apply all** or **Pick lines**. The import is one line in `settings-history.md`, so `revert` undoes it. Lines it never imports are listed as skipped, and an included report lands in `~/.dev-mentor/look-back/` with its frontmatter, so the next `look back` starts after it.

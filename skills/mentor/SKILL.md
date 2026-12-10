@@ -168,6 +168,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
 
   `revert <setting>` (e.g. `revert build`) and `revert all` skip the question. If nothing changed in this conversation, Everything means the last change, and says so. Show the result as before → after, save it the usual way, and log it in the history, so a revert can be reverted. With no profile, use the history lines kept in the conversation. With no history at all, say there's nothing to revert.
 - **`reset settings`** asks, with the picker if there is one: **Reset** · Reset your settings? · *Back to defaults* (the defaults in mentor-style, save prompts and always show included) · *Run setup again* (ask all the questions) · *Cancel*. Update whichever profile file(s) exist. Standards, export, the debate lines, accepted project profiles and saved lessons are kept.
+- **`export settings`** and **`import settings`** carry the global settings, and the newest look-back report if they want, to another machine: read [move.md](references/move.md).
 - The profile file is plain lines, for example:
 
   ```text
