@@ -41,7 +41,7 @@ Write the profile line only if they choose **Use and save**.
 
 ### Ask before sharing
 
-Before starting any seat, say in one or two lines which models, from which providers, will receive what: *"gemini-4-argon (Google) and sol-6.1 (<its provider>) will get the code excerpts for this decision, the two design docs you gave, and your quoted requirements. OK to send?"* Wait for a yes, unless this project's `.dev-mentor/profile.md` has `debate sharing: yes`. After the first yes, offer once to save that line in the project profile. It is never read from or written to `~/.dev-mentor/profile.md`, because each project (and employer) decides for itself. Without a yes, run the quick challenge with this assistant's own model.
+Before starting any seat, say in one or two lines which models, from which providers, will receive what: *"gemini-4-argon (Google) and one other model's provider will get the code excerpts for this decision, the two design docs you gave, and your quoted requirements. OK to send?"* Wait for a yes, unless this project's `.dev-mentor/profile.md` has `debate sharing: yes`. After the first yes, offer once to save that line in the project profile. It is never read from or written to `~/.dev-mentor/profile.md`, because each project (and employer) decides for itself. Without a yes, run the quick challenge with this assistant's own model.
 
 ## 3. Seat the reviewers
 

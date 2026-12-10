@@ -167,7 +167,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
   - Cancel · Keep the settings as they are.
 
   `revert <setting>` (e.g. `revert build`) and `revert all` skip the question. If nothing changed in this conversation, Everything means the last change, and says so. Show the result as before → after, save it the usual way, and log it in the history, so a revert can be reverted. With no profile, use the history lines kept in the conversation. With no history at all, say there's nothing to revert.
-- **`reset settings`** asks, with the picker if there is one: **Reset** · Reset your settings? · *Back to defaults* (the defaults in mentor-style, save prompts and always show included) · *Run setup again* (ask all the questions) · *Cancel*. Update whichever profile file(s) exist. Standards, export, the debate lines and saved lessons are kept.
+- **`reset settings`** asks, with the picker if there is one: **Reset** · Reset your settings? · *Back to defaults* (the defaults in mentor-style, save prompts and always show included) · *Run setup again* (ask all the questions) · *Cancel*. Update whichever profile file(s) exist. Standards, export, the debate lines, accepted project profiles and saved lessons are kept.
 - The profile file is plain lines, for example:
 
   ```text
@@ -181,11 +181,12 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
   debate models: claude-opus-5-5, sol-6.1, <a third model>
   debate effort: high
   debate sharing: yes
+  accepted project profiles: /Users/sam/code/shop@a1b2c3d
   export: notion Dev Mentor notes
   standards: ~/Notes/Coding Standards
   ```
 
-  It lives in `~/.dev-mentor/profile.md` for every project, or in the project's `.dev-mentor/profile.md` to override lines for that project only. `warmth` is the line for tone. `always show` is optional; mentor-style says what each value does. The `debate` lines are optional and only used by `devils-advocate`; `debate sharing: yes` lets a debate send this project's code and docs to other models' providers without asking, and is only ever read from or written to the project file. `standards` is optional: a folder or link to the person's coding standards, cited by the review lenses in `review` and `coach`. `set up debate models` lists the models this assistant can actually reach and helps pick three from different families.
+  It lives in `~/.dev-mentor/profile.md` for every project, or in the project's `.dev-mentor/profile.md` to override lines for that project only. `warmth` is the line for tone. `always show` is optional; mentor-style says what each value does. `accepted project profiles` lives only in `~/.dev-mentor/profile.md` and records which repo-supplied project profiles they said yes to (see **Style settings** in mentor-style). The `debate` lines are optional and only used by `devils-advocate`; `debate sharing: yes` lets a debate send this project's code and docs to other models' providers without asking, and is only ever read from or written to the project file. `standards` is optional: a folder or link to the person's coding standards, cited by the review lenses in `review` and `coach`. `set up debate models` lists the models this assistant can actually reach and helps pick three from different families.
 
 ### Saved lessons
 
