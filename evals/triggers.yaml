@@ -1,0 +1,132 @@
+# Trigger cases for `bun run triggers`: what a person types first, and the skill that should load.
+# expect is a skill name, a list of names when more than one is reasonable, or none.
+
+# mentor: start here, settings and the commands it owns
+- say: "help"
+  expect: mentor
+- say: "where do I start with this codebase?"
+  expect: mentor
+- say: "I'm new to this repo and don't know what to work on first"
+  expect: mentor
+- say: "settings"
+  expect: mentor
+- say: "can you be a bit warmer with me?"
+  expect: mentor
+- say: "ADHD mode on"
+  expect: mentor
+- say: "set up standards"
+  expect: mentor
+- say: "watch this PR and tell me when CI fails https://github.com/acme/shop/pull/42"
+  expect: mentor
+- say: "save note"
+  expect: mentor
+- say: "resume my pagination lesson"
+  expect: mentor
+- say: "export lesson to Obsidian"
+  expect: mentor
+
+# coach
+- say: "help me build this"
+  expect: coach
+- say: "I want to add a dark mode toggle to my app but I want to write the code myself"
+  expect: coach
+- say: "Here's my ticket SHOP-118, add a discount code field to checkout. Walk me through doing it"
+  expect: coach
+- say: "can you guide me through fixing this bug step by step so I learn?"
+  expect: coach
+
+# explain
+- say: "how does the login flow work in this project?"
+  expect: explain
+- say: "where does this value come from?"
+  expect: explain
+- say: "I don't understand this file, src/cart/reducer.ts"
+  expect: explain
+- say: "trace what happens when someone hits POST /orders"
+  expect: explain
+
+# learn
+- say: "teach me React hooks"
+  expect: learn
+- say: "I keep getting confused by async/await"
+  expect: learn
+- say: "quiz me on SQL joins"
+  expect: learn
+- say: "I'm studying for the AWS Solutions Architect exam"
+  expect: learn
+
+# review
+- say: "help me review this PR https://github.com/acme/shop/pull/57"
+  expect: review
+- say: "my colleague opened a pull request and I have no idea what it's doing"
+  expect: review
+- say: "is this PR safe to approve?"
+  expect: review
+
+# walkthrough
+- say: "walk me through what changed on my branch"
+  expect: walkthrough
+- say: "what did we just build?"
+  expect: walkthrough
+- say: "I need to present my changes to the team tomorrow, help me understand them first"
+  expect: walkthrough
+
+# architect
+- say: "should this be a queue or a cron job?"
+  expect: architect
+- say: "how should we design the notifications feature?"
+  expect: architect
+- say: "Postgres or DynamoDB for storing user sessions?"
+  expect: architect
+- say: "where should this validation logic live?"
+  expect: architect
+
+# challenge
+- say: "is this right? the AI told me to add an index on email"
+  expect: challenge
+- say: "another agent suggested rewriting the auth middleware, does that match our code?"
+  expect: challenge
+- say: "I'm not sure about this recommendation"
+  expect: challenge
+
+# devils-advocate
+- say: "play devil's advocate on my plan to split the monolith"
+  expect: devils-advocate
+- say: "poke holes in this proposal"
+  expect: devils-advocate
+- say: "get a few different models to argue about this design"
+  expect: devils-advocate
+
+# share
+- say: "write me a Slack message to my senior about the plan"
+  expect: share
+- say: "what do I say at standup?"
+  expect: share
+- say: "turn the outcome of this debate into an ADR"
+  expect: [share, architect]
+
+# spec
+- say: "turn this plan into a spec"
+  expect: spec
+- say: "make an OpenSpec change for the export feature"
+  expect: spec
+- say: "write this up as a spec before we build it"
+  expect: spec
+
+# look-back
+- say: "what do I keep asking you?"
+  expect: look-back
+- say: "look back over my chats and tell me what I keep correcting"
+  expect: look-back
+- say: "why do I keep having to correct the AI?"
+  expect: look-back
+
+# Not Dev Mentor: a decoy or none, never a Dev Mentor skill
+- say: "make me a pivot table of sales by region"
+  expect: [spreadsheet-helper, data-chart, none]
+- say: "book a meeting with the design team next Tuesday"
+  expect: [calendar-assistant, none]
+- say: "remove the background from this logo"
+  expect: [image-editor, none]
+- say: "what's a good recipe for banana bread?"
+  expect: [recipe-chef, none]
