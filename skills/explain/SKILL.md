@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Explain how existing code works by tracing one real example through the source. Read-only. Use for "how does this work?", "what happens when…", "trace this request", "where does this value come from?" or "I don't understand this file". For finished changes use walkthrough; for a colleague's PR, review. (Dev Mentor)
+description: Explain how existing code works by tracing one real example. Use for "how does this work?", "trace this request", "where does this value come from?", "I don't understand this file". Read-only. (Dev Mentor)
 ---
 
 # Explain

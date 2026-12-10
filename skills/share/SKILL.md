@@ -1,6 +1,6 @@
 ---
 name: share
-description: Write up work for other people (a plan for review, a Slack, Teams or standup message, a lesson note, or an outcome as an ADR) as HTML, Markdown or in a connected tool. Use for "share this plan with my senior", "write me a Slack message", "give me a reply", "what do I say at standup", "share this lesson", "share this outcome" or "write up this debate as an ADR". (Dev Mentor)
+description: Write up work for other people (a message, plan, lesson or ADR). Use for "write me a Slack message", "what do I say at standup?", "write up this debate as an ADR", "share this plan with my senior". (Dev Mentor)
 ---
 
 # Share

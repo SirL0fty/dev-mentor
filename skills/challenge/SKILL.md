@@ -1,6 +1,6 @@
 ---
 name: challenge
-description: Check a recommendation, from this AI or another agent, against the codebase before acting on it. Read-only. Use for "is this right?", "why this one?", "how did you decide?", "does this match our code?", "challenge this" or "I'm not sure about this". (Dev Mentor)
+description: Check a recommendation from this AI or another agent against the code before acting. Use for "is this right?", "challenge this", "I'm not sure about this", "does this match our code?". Read-only. (Dev Mentor)
 ---
 
 # Challenge

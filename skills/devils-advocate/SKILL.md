@@ -1,6 +1,6 @@
 ---
 name: devils-advocate
-description: Stress-test an engineering proposal with a debate between the distinct models this assistant can run, or a single-model quick challenge. Use for "play devil's advocate", "poke holes in this", "multi-model debate" or "quick challenge". (Dev Mentor)
+description: Stress-test a proposal. Use for "play devil's advocate", "poke holes in this", "multi-model debate" or "quick challenge"; a debate between the models this assistant can run, or one quick challenge. (Dev Mentor)
 ---
 
 # Devil's advocate

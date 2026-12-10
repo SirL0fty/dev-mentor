@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Turn an agreed feature plan into a written spec (portable Markdown, Matt Pocock style or an OpenSpec change); writes the spec only. Use for "turn this plan into a spec", "write this up as a spec", "make an OpenSpec change", "spec this feature before we build it", or build mode spec. (Dev Mentor)
+description: Turn an agreed feature plan into a written spec. Use for "turn this plan into a spec", "write this up as a spec", "make an OpenSpec change", "spec this before we build it". Markdown or OpenSpec. (Dev Mentor)
 ---
 
 # Spec
