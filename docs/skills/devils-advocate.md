@@ -32,3 +32,4 @@ Say "poke holes in this" or ask for a debate. Say "quick challenge" or "just you
 - A reviewer can agree with deferred concerns; an objection must name the requirement or evidence the decision fails.
 - You get one progress line per round, and the result opens with about a page that answers your question.
 - When the question asks for a design, the decision the reviewers vote on includes the proposed design and a walkthrough of each query in the question, not only the direction ("use DynamoDB").
+- The evidence pack lists the team's MUST rules that touch the decision, quoted, as constraints every seat sees.

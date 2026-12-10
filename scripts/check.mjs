@@ -5,8 +5,9 @@
 // relative links resolve, README, guide index and mentor routing list every skill,
 // every skill has a guide and loads mentor-style with an identical section,
 // pickers keep to 4 options and short headers, guides have their three headings,
-// and the plugin manifests parse as JSON. When it passes, it prints mentor-style's size
-// and warns (without failing) when mentor-style or a SKILL.md is getting large.
+// and the plugin manifests parse as JSON. When it passes, it prints mentor-style's size and the
+// total length of the skill descriptions, and warns (without failing) when mentor-style, the
+// descriptions or a SKILL.md are getting large.
 // `--sizes` prints every SKILL.md and reference file, largest first, and runs no checks.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -17,6 +18,7 @@ import { parse } from "yaml";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
+const descriptionChars = [];
 const fail = (msg) => errors.push(msg);
 
 // Sizes: tokens are estimated as characters ÷ 4.
@@ -77,6 +79,7 @@ for (const name of skills) {
   if (typeof meta?.description !== "string" || !meta.description.trim()) fail(`${file}: missing description`);
   else {
     const d = meta.description;
+    descriptionChars.push(d.length);
     if (d.length > 1024) fail(`${file}: description is ${d.length} characters (max 1024)`);
     if (d.includes("\n")) fail(`${file}: description must be one line`);
     if (!d.trimEnd().endsWith("(Dev Mentor)")) fail(`${file}: description must end with "(Dev Mentor)"`);
@@ -168,7 +171,8 @@ for (const file of walk(join(repo, "skills"))) {
   });
 }
 
-for (const file of walk(repo)) {
+// Behaviour cases quote chat replies whose links point into made-up checkouts, so they're skipped.
+for (const file of walk(repo).filter((f) => !relative(repo, f).startsWith("evals/cases/"))) {
   const text = readFileSync(file, "utf8").replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
   for (const [, target] of text.matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
     if (/^[a-z]+:/.test(target) || target.includes("<")) continue;
@@ -182,7 +186,9 @@ if (errors.length) {
 }
 // Sizes: mentor-style loads in every conversation, so show what it costs.
 const styleText = readFileSync(join(repo, "skills/mentor-style/SKILL.md"), "utf8");
-console.log(`mentor-style: ${lineCount(styleText)} lines, ${kTokens(styleText)} (always loaded)`);
+const descTotal = descriptionChars.reduce((n, c) => n + c, 0);
+console.log(`mentor-style: ${lineCount(styleText)} lines, ${kTokens(styleText)} (always loaded) · descriptions: ${descTotal} characters (loaded in every session)`);
+if (descTotal > 5000) console.log(`! skill descriptions total ${descTotal} characters, over 5,000: they load in every session of anyone with the pack installed, so trim them to what picks the skill`);
 if (tokens(styleText) > 12000) console.log(`! mentor-style is ${kTokens(styleText)}, over 12k: it loads in every conversation, so move rarely needed detail to references/`);
 for (const name of skills) {
   const lines = lineCount(readFileSync(join(repo, `skills/${name}/SKILL.md`), "utf8"));

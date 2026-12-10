@@ -22,7 +22,12 @@ Make an HTML page next to the saved Markdown: for an outcome, fill [outcome.html
 - Add a password · They need a password you send separately to open it.
 
 - **No password:** give the full path of the HTML page. Done.
-- **Add a password:** run `node <this skill>/scripts/protect.mjs <page.html> <page-locked.html>`. It prints a generated password and writes one HTML file that opens in any browser and asks for it. Nothing is uploaded. Tell them: *"Send the file and the password by different routes (for example, the file by email and the password in a chat). The title stays visible; everything else is locked. It doesn't expire: anyone with both can open it."* Show the password once. Never save it to a file. Then name the one file to send (`<page-locked.html>`), offer to delete the unlocked HTML page (the Markdown stays), and say the password also stays in this chat's history. If `node` isn't available, say so and give the unlocked file instead.
+- **Add a password:** the person runs the script themselves, so the AI never sees the password and it never lands in this chat's history. Never run it yourself, and never ask them to paste the password back. Give them:
+  1. **The exact command**, with full paths: `node <this skill>/scripts/protect.mjs <page.html> <page-locked.html>`.
+  2. **Where to type it:** a terminal window on their machine (on macOS, the Terminal app; in VS Code, **Terminal → New Terminal**), not this chat.
+  3. **What they'll see:** one line, the password, such as `abcde-fghjk-mnpqr-stuvw`, and a new file `<page-locked.html>` that opens in any browser and asks for it. Nothing is uploaded. Run anywhere but a terminal, it writes nothing and says to use one.
+
+  Then tell them: *"Send the file and the password by different routes (for example, the file by email and the password in a chat). The title stays visible; everything else is locked. It doesn't expire: anyone with both can open it. Don't save the password in a file."* Name the one file to send (`<page-locked.html>`), and offer to delete the unlocked HTML page (the Markdown stays). If they don't have `node` (`node --version` fails), say so and give the unlocked file instead.
 
 ## Connected tool
 

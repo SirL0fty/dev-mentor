@@ -30,9 +30,12 @@ Say "help me build this" or give it a ticket. For understanding code without cha
 - After a can't-verify card, a second `next` moves on; the step is listed as unverified at the end of the lesson.
 - With pace `chunk` or `full`, the orientation and walk-through come in fewer replies, but each edit is still its own card ending in a choice and a check.
 - With build `ask`, edit cards end with *Who does this one? I'll write it · AI shows, I copy · AI writes it · Make it a spec*. "You write the tests, I'll do the rest" is remembered for the lesson.
+- With build `me`, each edit card says where (and how you'd find that file yourself), points to an existing example in the repo to match, says what to write with your part as a hint that describes what it must do (never the finished line, not even with just a value missing), and why, with the language's idiom and any team rule. It asks at most one question, and only when the answer changes what you type. After `done`, the check says how your code differs from the example.
+- `where does this go?` (or "which file?") at any point gives the file, why it's that one and how to find it, without moving the lesson on.
 - With build `me`, asking for the exact code shows it in chat without editing files; `you do this one` edits only that step's files and explains each change.
 - With build `spec`, you still get the orientation, then it hands over to `spec` and no source files change.
 - Before the AI edits anything, it lists the files it will touch and why, and asks first if that's more than the step needs. Afterwards it lists what actually changed.
 - When the ticket doesn't say why, the first card ends with its one-line reading of the goal and *"Is that the goal?"*.
 - On a bug fix, it first traces the symptom back to where it starts (e.g. `500 ← total is None ← discount lookup ← fix here`) instead of adding a guard. With a cheap local test, the first edit is a failing test that checks what a caller sees, shown failing before the fix.
 - At the end of a feature you get a short self-review checklist tied to lines in your diff, a reusable recipe, and, if you made the same kind of mistake twice, a suggested lint rule or test to stop it happening again.
+- With team standards set up, an edit card's **Why** cites at most one rule that decides it (ID, MUST or SHOULD, its plain-English line), and the end-of-feature self-review includes the rules that match your diff.

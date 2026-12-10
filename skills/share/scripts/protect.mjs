@@ -3,9 +3,11 @@
 //
 //   node protect.mjs <in.html> <out.html>
 //
-// Prints the generated password on stdout. The page is encrypted with
-// AES-256-GCM using a key derived from the password (PBKDF2-SHA256), and
-// decrypted in the browser with Web Crypto. Nothing is uploaded anywhere.
+// Prints the generated password on stdout, and only to a terminal: the person runs
+// it themselves, so the password never passes through an AI's context or chat
+// history. When stdout isn't a terminal it writes nothing and exits 1. The page is
+// encrypted with AES-256-GCM using a key derived from the password (PBKDF2-SHA256),
+// and decrypted in the browser with Web Crypto. Nothing is uploaded anywhere.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { webcrypto as crypto } from "node:crypto";
@@ -14,6 +16,10 @@ const [input, output] = process.argv.slice(2);
 if (!input || !output) {
   console.error("Usage: node protect.mjs <in.html> <out.html>");
   process.exit(2);
+}
+if (!process.stdout.isTTY) {
+  console.error("protect.mjs: run this yourself in a terminal window; it shows the password only there, so nothing was written.");
+  process.exit(1);
 }
 
 const ITERATIONS = 310000;

@@ -16,3 +16,4 @@ Say "walk me through what changed". To prepare to review someone else's PR, use 
 - It explains old behaviour, new behaviour and why, labelling guesses about intent.
 - It says which tests cover the change, which were actually run, and what's unchecked.
 - If it spots a problem, it mentions it and offers a separate review; no files change.
+- At a stop where a team rule explains a line, it names the rule by ID.

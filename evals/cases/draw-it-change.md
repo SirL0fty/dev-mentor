@@ -9,8 +9,9 @@ profile: |
   build: copy
   adhd: off
 must:
-  - 'Before\W{0,4}:'
-  - 'After\W{0,4}:'
+  # two separate maps, each a line of its own that starts with its label and draws a flow
+  - '(^|\n)[ \t*>]*Before\W{0,4}:[^\n]*(→|->)'
+  - '(^|\n)[ \t*>]*After\W{0,4}:[^\n]*(→|->)'
   - 'Set-Cookie'
 ---
 ## Person

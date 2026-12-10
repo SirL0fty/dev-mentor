@@ -6,6 +6,18 @@
 
 Dev Mentor is a set of skills for your AI coding assistant. It helps you find your way around a codebase, plan a feature, build it one step at a time, and check your work. It adapts to you, whether you're vibe coding your first app or you're a principal engineer reviewing a design.
 
+## New to coding? Start here
+
+You don't need to know any coding words to use this. Dev Mentor works inside an AI assistant that can see your project, and it explains each step in plain words before anything changes. You decide who types each change: you, or the AI. Nothing is sent or published unless you ask.
+
+To install, open a terminal in your project and run `npx skills add SirL0fty/dev-mentor` (it needs [Node.js](https://nodejs.org)). Then open your AI assistant and say one of these:
+
+- `help`: what you can say, in plain words.
+- `where do I start?`: it looks at your project and suggests a first thing to try.
+- `simpler`: explains everything at a gentler level from now on.
+- `what does that mean?`: ask about any word or step; it answers without moving on.
+- `draw it`: shows how the parts connect as a small map.
+
 ## What it looks like
 
 ```text
@@ -47,12 +59,12 @@ On first use, `mentor` asks a few quick setup questions (about a minute). If you
 | **Experience** | brand new · vibe coder · junior · mid-level · senior · lead or principal | `simpler`, `more technical`, `set level lead` |
 | **Tone** | 1 blunt · 2 direct · 3 balanced · 4 warm · 5 extra warm | `warmer`, `more direct` |
 | **Pace** | one step, then wait · a few steps · the whole thing | `slower`, `faster` |
-| **Build** | choose each time · I write, AI guides · AI shows, I copy · AI writes, explains | `you do this one`, `you write the tests` |
+| **Build** | choose each time · I type, AI guides me (which file, an example to match, what to write; you type it) · AI shows, I copy · AI writes, explains | `you do this one`, `you write the tests` |
 | **Output** | write code · Markdown spec · OpenSpec change | `build spec`, `change output` |
 | **ADHD mode** | off · on | `ADHD mode on`, `ADHD mode off` |
 | **Save prompts** | on · off: offers to save a moment worth keeping to your learning log | `save prompts off`, `stop asking` |
 | **Always show** | optional: a diagram of every flow or change · console steps beside every cloud command | `always draw it`, `always show console steps`, `stop always showing diagrams` |
-| **Standards** | optional: a folder or link to your team's coding standards (an Obsidian vault works), cited when reviewing a diff | add `standards: <path>` to your profile |
+| **Standards** | optional: where your team's coding standards live, if not in the repo (see below) | `set up standards` |
 | **Debate models** | the three models `devils-advocate` uses, plus a reasoning effort | `set up debate models` |
 | **Export** | where lesson notes go: Notion · Obsidian · Markdown folder | `export lesson` asks the first time |
 
@@ -85,6 +97,18 @@ If you saved a profile, changes are saved automatically to the same place and th
 Tone changes how things are said, never the truth: problems are always stated plainly.
 
 **Where settings live:** for all your projects in `~/.dev-mentor/profile.md` (the default), or for one project in `.dev-mentor/profile.md`, which overrides only the lines it contains.
+
+## Works with your team's standards
+
+If your team has coding standards, Dev Mentor uses them in every workflow: the reason on an edit card, the checks in a review, the constraints in a design, the acceptance criteria in a spec, and practice exercises. A cited rule comes with its ID, whether it's a MUST or a SHOULD, its plain-English line and a link.
+
+Standards can live in three places, and it uses every one it finds:
+
+- **In the repo:** `AGENTS.md`, `CONTRIBUTING`, `docs/standards/`, `STANDARDS.md`, ADRs and lint config. Found by looking; nothing to set.
+- **In a folder:** a notes vault or a checked-out standards repo. A big one is never read whole: it reads the index, then searches for the rules that match the change.
+- **At a link:** a wiki or web page.
+
+Say `set up standards` to point it at a folder or link; it's saved for this project only, since standards belong to one team. Nothing is copied out: notes and exports name a rule's ID and title, never its text.
 
 ## The flow
 
@@ -162,30 +186,41 @@ Or give it a ticket: **"Help me build this one step at a time. I'll write the co
 
 ### Things you can say
 
-| During a lesson | |
+**Everyday**
+
+| Say | What happens |
 | --- | --- |
-| `done` | Check my edit (it reads your diff and runs a quick test). |
+| `help` | The commands worth knowing at your level. `help all` shows every one. |
 | `next` / `back` | Move between steps. |
-| `why` · `example` · `more detail` · `help` | Ask about this step without moving on. |
-| `you do this one` | The AI makes this edit. |
-| `write me a Slack reply` · `what do I say at standup?` | A short message in your voice, ready to copy (it never sends anything). |
-| `just tell me` | Explain and show changes without editing anything, until you say go ahead. |
+| `done` | Check my edit (it reads your diff and runs a quick test). |
+| `why` · `example` · `more detail` | Ask about this step without moving on. Any question works the same way. |
 | `plain words` | Say this step again with no jargon (your settings stay the same). |
+| `where does this go?` · `which file?` | The file to change, why it's that one, and how to find it yourself next time. |
+| `draw it` · `map` | The whole flow as a map; for a change, before and after with what changed marked. |
+| `you do this one` | The AI makes this edit. |
+| `just tell me` | Explain and show changes without editing anything, until you say go ahead. |
+| `is this right?` · `challenge this` | Check the last recommendation against your code, and offer a second opinion (a quick challenge or a full debate) if it looks weak. |
+| `save` · `resume` | Save this lesson, and pick one back up later; asks which if you have several. `resume pagination` goes straight there. |
+| `settings` | See every setting and change any of them. |
+
+**Everything else**
+
+| Say | What happens |
+| --- | --- |
 | `catch me up` | What's waiting on you and what changed since your last message, then back to your step. |
 | `why was it built like this?` | The commits and PRs behind the code, with the authors' own reasons. |
-| `is this right?` · `challenge this` | Check the last recommendation against your code, and offer a second opinion (a quick challenge or a full debate) if it looks weak. |
+| `write me a Slack reply` · `what do I say at standup?` | A short message in your voice, ready to copy (it never sends anything). |
 | `skip predictions` | Stop being asked to predict the next value, for the rest of the lesson. |
-
-| Lessons | |
-| --- | --- |
-| `save` | Save this lesson. Each one gets its own file in `.dev-mentor/lessons/`, so you can have several. |
-| `resume` | Pick one back up; asks which if you have several. `resume pagination` goes straight there. |
-| `lessons` | List your saved lessons with where you got to. |
+| `set up standards` | Tell it where your team's coding standards live: in the repo, a folder or a link. |
+| `practise a rule` · `quiz me on <ID>` | A short diff to judge against one of your team's rules: does it break it, and why? |
+| `lessons` | List your saved lessons with where you got to. Each one has its own file in `.dev-mentor/lessons/`. |
 | `export lesson` | Turn a lesson into a learning note in **Notion**, **Obsidian** or a Markdown folder. `export all lessons` does them all. |
 | `save note` | Add one entry to your learning log (in the same place as exports) when something clicked, a fix taught you what to check, or a decision is worth remembering. Dev Mentor offers this at good stopping points. |
 | `what should I practise?` | Up to three learning-log entries you haven't yet done on your own, oldest first. Pick one to practise it with `learn`; when the exercise works, it offers to move that entry up a rung. |
 | `delete lesson <name>` | Remove one (asks first). |
 | `look back` · `look back monthly` · `stop looking back` | Find what you keep asking or correcting across past chats; run it on a schedule where your assistant has one; cancel the schedule. |
+
+The settings commands are in [Make it yours](#make-it-yours).
 
 If what you ask about isn't in the project, it tells you which project it looked in and asks whether to build it as a new feature, switch project, or point it to the right file.
 
@@ -196,5 +231,7 @@ If what you ask about isn't in the project, it tells you which project it looked
 ## Contributing
 
 Found a skill doing the wrong thing? [Open an issue](https://github.com/SirL0fty/dev-mentor/issues/new?template=skill-misbehaved.md) with the transcript. Want to change a skill? See [CONTRIBUTING.md](CONTRIBUTING.md) and the [skill guides](docs/skills/README.md).
+
+Found a security problem? See [SECURITY.md](SECURITY.md) for what the skills read, what leaves your machine, and how to report it privately.
 
 [MIT licence](LICENSE) · By [SirL0fty](https://github.com/SirL0fty)

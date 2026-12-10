@@ -7,9 +7,13 @@
 //   bun run behaviour --case <name>   run one case
 //   bun run behaviour --dry           show each case's prompt size; no model call
 //   bun run behaviour --show          also print every reply in full, pass or fail
+//   bun run behaviour --ref <git ref> read the skills as they were at that ref (e.g. --ref v0.25.0),
+//                                     to prove a case fails on text without its rule
 //
 // Backend: the Anthropic API when ANTHROPIC_API_KEY is set (model from BEHAVIOUR_MODEL),
-// otherwise the local `claude` CLI in print mode. Exit 1 on a failing case, 2 with no backend.
+// otherwise the local `claude` CLI in print mode. Cases run grouped by skill set, and on the API
+// the skills part of the system prompt is marked for prompt caching, so a group pays for it once.
+// BEHAVIOUR_MODEL=claude-haiku-5-5 is a cheap smoke run. Exit 1 on a failing case, 2 with no backend.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -25,7 +29,27 @@ const args = process.argv.slice(2);
 const dry = args.includes("--dry");
 const show = args.includes("--show");
 const indent = (text) => `    ${text.replace(/\n/g, "\n    ")}`;
-const only = args.includes("--case") ? args[args.indexOf("--case") + 1] : null;
+const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
+const only = flag("--case");
+const ref = flag("--ref");
+
+// Skill text comes from disk, or with --ref from `git show <ref>:<path>`; null when the file isn't there.
+const readSkillFile = (path) => {
+  if (!ref) return existsSync(join(repo, path)) ? readFileSync(join(repo, path), "utf8") : null;
+  try {
+    return execFileSync("git", ["show", `${ref}:${path}`], { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  } catch {
+    return null;
+  }
+};
+if (ref) {
+  try {
+    execFileSync("git", ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { cwd: repo, stdio: "ignore" });
+  } catch {
+    console.error(`✗ no git ref called "${ref}"`);
+    process.exit(1);
+  }
+}
 
 const PREAMBLE = `You are the AI in a conversation with a person who uses Dev Mentor, inside their coding assistant.
 The Dev Mentor skills below are already loaded: wherever a skill says to call the Skill tool with the name of a skill included here, follow that skill's text directly.
@@ -56,24 +80,30 @@ const parseTurns = (body, file) => {
 };
 
 // System prompt: preamble, mentor-style first, then the named skills, each with the references/*.md it links.
+// A reference missing at --ref is skipped.
 const skillText = (name) => {
-  const file = join(repo, `skills/${name}/SKILL.md`);
-  if (!existsSync(file)) throw new Error(`no skill called "${name}"`);
-  const text = readFileSync(file, "utf8");
+  const text = readSkillFile(`skills/${name}/SKILL.md`);
+  if (text === null) throw new Error(`no skill called "${name}"${ref ? ` at ${ref}` : ""}`);
   const refs = [...new Set([...text.matchAll(/\]\((references\/[^)#\s]+\.md)/g)].map((m) => m[1]))];
   return [
     `<skill name="${name}">\n${text}\n</skill>`,
-    ...refs.map((ref) => `<file path="skills/${name}/${ref}">\n${readFileSync(join(repo, `skills/${name}/${ref}`), "utf8")}\n</file>`),
+    ...refs
+      .map((path) => [path, readSkillFile(`skills/${name}/${path}`)])
+      .filter(([, body]) => body !== null)
+      .map(([path, body]) => `<file path="skills/${name}/${path}">\n${body}\n</file>`),
   ].join("\n\n");
 };
 
-const systemPrompt = (c) => {
-  const names = [...new Set(["mentor-style", ...c.skills])];
+// Two parts: the preamble and skills, the same for every case with the same skill set (cached on
+// the API), then the case's own profile.
+const skillSet = (c) => [...new Set(["mentor-style", ...c.skills])];
+const systemParts = (c) => {
   const profile = c.profile
     ? `The person's saved settings, read from ~/.dev-mentor/profile.md:\n\n\`\`\`text\n${String(c.profile).trim()}\n\`\`\``
     : "The person has no saved Dev Mentor profile.";
-  return [PREAMBLE, profile, ...names.map(skillText)].join("\n\n");
+  return [[PREAMBLE, ...skillSet(c).map(skillText)].join("\n\n"), profile];
 };
+const systemPrompt = (c) => systemParts(c).join("\n\n");
 
 // Backends
 const hasCli = () => {
@@ -85,7 +115,11 @@ const hasCli = () => {
   }
 };
 
-const viaApi = async (system, turns) => {
+const viaApi = async ([shared, profile], turns) => {
+  const system = [
+    { type: "text", text: shared, cache_control: { type: "ephemeral" } },
+    { type: "text", text: profile },
+  ];
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
@@ -93,11 +127,13 @@ const viaApi = async (system, turns) => {
   });
   const json = await res.json();
   if (!res.ok) throw new Error(`API ${res.status}: ${json?.error?.message ?? "request failed"}`);
-  return { reply: json.content.filter((b) => b.type === "text").map((b) => b.text).join("\n"), used: json.model };
+  const cached = json.usage?.cache_read_input_tokens ? `, ${json.usage.cache_read_input_tokens} tokens from cache` : "";
+  return { reply: json.content.filter((b) => b.type === "text").map((b) => b.text).join("\n"), used: json.model + cached };
 };
 
 // The CLI takes one message, so earlier turns are written out above the new one.
-const viaCli = async (system, turns) => {
+const viaCli = async (parts, turns) => {
+  const system = parts.join("\n\n");
   const prompt =
     turns.length === 1
       ? turns[0].content
@@ -117,7 +153,11 @@ const viaCli = async (system, turns) => {
 
 // Run
 const files = readdirSync(casesDir).filter((f) => f.endsWith(".md")).sort();
-const cases = files.map(loadCase).filter((c) => !only || c.name === only);
+// Cases with the same skill set run back to back, so the cached prompt is reused.
+const cases = files
+  .map(loadCase)
+  .filter((c) => !only || c.name === only)
+  .sort((a, b) => skillSet(a).join().localeCompare(skillSet(b).join()) || a.name.localeCompare(b.name));
 if (only && !cases.length) {
   console.error(`✗ no case called "${only}"`);
   process.exit(1);
@@ -126,9 +166,9 @@ if (only && !cases.length) {
 if (dry) {
   for (const c of cases) {
     const chars = systemPrompt(c).length + c.turns.reduce((n, t) => n + t.content.length, 0);
-    console.log(`· ${c.name}: ${[...new Set(["mentor-style", ...c.skills])].join(", ")} · ${c.turns.length} turn(s) · ${chars} characters, ~${(chars / 4000).toFixed(1)}k tokens`);
+    console.log(`· ${c.name}: ${skillSet(c).join(", ")} · ${c.turns.length} turn(s) · ${chars} characters, ~${(chars / 4000).toFixed(1)}k tokens`);
   }
-  console.log(`✓ ${cases.length} cases assembled; no model called.`);
+  console.log(`✓ ${cases.length} cases assembled${ref ? ` from skills at ${ref}` : ""}; no model called.`);
   process.exit(0);
 }
 
@@ -137,13 +177,13 @@ if (!backend) {
   console.error("✗ No model to run against: set ANTHROPIC_API_KEY, or install the claude CLI (it needs print mode, --system-prompt and --tools).");
   process.exit(2);
 }
-console.log(`Running ${cases.length} case(s) with ${model} via the ${backend.name}.`);
+console.log(`Running ${cases.length} case(s) with ${model} via the ${backend.name}, skills ${ref ? `at ${ref}` : "from the working tree"}.`);
 
 let failed = 0;
 for (const c of cases) {
   let reply, used;
   try {
-    ({ reply, used } = await backend.run(systemPrompt(c), c.turns));
+    ({ reply, used } = await backend.run(systemParts(c), c.turns));
   } catch (e) {
     failed++;
     console.log(`✗ ${c.name}: ${e.message}`);

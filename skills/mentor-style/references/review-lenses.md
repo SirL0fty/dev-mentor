@@ -11,17 +11,9 @@ A lens is one question to ask of a diff. Pick **at most two** whose cues appear 
 | **Helpers and ownership** | A new helper, export, wrapper that forwards calls, or dependency | Does this live with the code that owns the decision, and does it earn its place? | Find the nearest existing example. Can you follow the main path without opening several tiny helpers? |
 | **Test evidence** | New or changed tests, mocks, sleeps, near-identical cases | Would this test fail if the behaviour broke, and keep passing if only the internals changed? | In a safe local run, break the behaviour on purpose, see the test fail for the right reason, then undo it. |
 
-## The person's own standards
+## The team's standards
 
-If the profile has a `standards:` line (a folder such as an Obsidian vault, or a link), search it for the lens's cue words and the rule IDs it uses, e.g. `try`, `print`, `wildcard`, `LAM013`. For each matching rule, cite:
-
-- its ID and whether it's **MUST** (binding) or **SHOULD** (a strong default that needs a reason to deviate);
-- its plain-English line, quoted;
-- a link to the rule note, and to the official source if the note links one.
-
-The repository's own written standards (`AGENTS.md`, `CONTRIBUTING`, `docs/standards/`, ADRs, lint config) win when they disagree with the notes: the notes are an index, the repo is the source of truth. Say when they disagree.
-
-If there's no `standards:` line and the person mentions their standards, offer once to add it to `~/.dev-mentor/profile.md`, e.g. `standards: ~/Notes/Coding Standards`.
+For each lens, search the team's standards for its cue words and cite each matching rule, as [standards.md](standards.md) says.
 
 ## In `coach`: before they ask for review
 
