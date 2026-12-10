@@ -5,7 +5,9 @@
 // relative links resolve, README, guide index and mentor routing list every skill,
 // every skill has a guide and loads mentor-style with an identical section,
 // pickers keep to 4 options and short headers, guides have their three headings,
-// and the plugin manifests parse as JSON.
+// and the plugin manifests parse as JSON. When it passes, it prints mentor-style's size
+// and warns (without failing) when mentor-style or a SKILL.md is getting large.
+// `--sizes` prints every SKILL.md and reference file, largest first, and runs no checks.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -16,6 +18,35 @@ import { parse } from "yaml";
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 const fail = (msg) => errors.push(msg);
+
+// Sizes: tokens are estimated as characters ÷ 4.
+const lineCount = (text) => text.split("\n").length - (text.endsWith("\n") ? 1 : 0);
+const tokens = (text) => Math.round(text.length / 4);
+const kTokens = (text) => `~${(tokens(text) / 1000).toFixed(1)}k tokens`;
+
+if (process.argv.includes("--sizes")) {
+  const rows = readdirSync(join(repo, "skills"), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .flatMap((d) => {
+      const refs = join(repo, "skills", d.name, "references");
+      return [
+        `skills/${d.name}/SKILL.md`,
+        ...(existsSync(refs) ? readdirSync(refs).filter((f) => f.endsWith(".md")).map((f) => `skills/${d.name}/references/${f}`) : []),
+      ];
+    })
+    .filter((file) => existsSync(join(repo, file)))
+    .map((file) => {
+      const text = readFileSync(join(repo, file), "utf8");
+      return { file, lines: lineCount(text), tokens: tokens(text) };
+    })
+    .sort((a, b) => b.tokens - a.tokens);
+  const width = Math.max(...rows.map((r) => r.file.length));
+  const row = (file, lines, toks) => `${file.padEnd(width)}  ${String(lines).padStart(5)}  ${toks.padStart(6)}`;
+  console.log(row("File", "Lines", "Tokens"));
+  for (const r of rows) console.log(row(r.file, r.lines, `~${r.tokens}`));
+  console.log(row("Total", rows.reduce((n, r) => n + r.lines, 0), `~${rows.reduce((n, r) => n + r.tokens, 0)}`));
+  process.exit(0);
+}
 
 // Skills
 const skills = readdirSync(join(repo, "skills"), { withFileTypes: true })
@@ -148,5 +179,13 @@ for (const file of walk(repo)) {
 if (errors.length) {
   console.error(errors.map((e) => `✗ ${e}`).join("\n"));
   process.exit(1);
+}
+// Sizes: mentor-style loads in every conversation, so show what it costs.
+const styleText = readFileSync(join(repo, "skills/mentor-style/SKILL.md"), "utf8");
+console.log(`mentor-style: ${lineCount(styleText)} lines, ${kTokens(styleText)} (always loaded)`);
+if (tokens(styleText) > 12000) console.log(`! mentor-style is ${kTokens(styleText)}, over 12k: it loads in every conversation, so move rarely needed detail to references/`);
+for (const name of skills) {
+  const lines = lineCount(readFileSync(join(repo, `skills/${name}/SKILL.md`), "utf8"));
+  if (lines > 400) console.log(`! skills/${name}/SKILL.md: ${lines} lines, over 400 (the limit is 500); move detail to references/`);
 }
 console.log(`✓ ${skills.length} skills checked, versions in sync, links resolve.`);

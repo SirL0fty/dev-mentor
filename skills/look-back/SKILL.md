@@ -63,8 +63,11 @@ Prefer structure over more words: a setting, script or check works every time; a
 | Keeps correcting behaviour in one repo | A check first (lint rule, test, CI step); otherwise one line in that repo's `AGENTS.md` | "Edits on `main` in 3 chats → pre-commit hook that refuses the default branch" |
 | Keeps correcting behaviour everywhere | One line in the global `AGENTS.md` or `CLAUDE.md`, or a skill edit | "Asks for a Jira-named branch in 7 chats" |
 | A skill should have run but didn't | A sharper description for that skill | "Said 'is this right?' 3 times and `challenge` never ran" |
+| A Dev Mentor skill broke its own rule | A drafted issue for the Dev Mentor repo | "'I said ADHD mode on' in 3 chats with `coach` loaded → issue: coach drops the step count" |
 
 A pattern from chats where no Dev Mentor skill was loaded goes to the person's global instructions file, since a skill edit can't reach chats that never load it.
+
+**A skill bug.** When a pattern appears only in chats where a Dev Mentor skill was loaded, and the correction is about that skill's own behaviour (it ignored a setting, skipped a step it promises), the fix is an issue for Dev Mentor. Draft it from `.github/ISSUE_TEMPLATE/skill-misbehaved.md` in the Dev Mentor repo, field for field: **Skill**, **Assistant and model**, **Settings**, **What you expected** (quote the skill's own line), **What happened**, and **Transcript** with the redacted quotes from step 2. Leave out project names, paths and code. Show it as text. Never file it unless they ask, and then only with their own `gh issue create --repo SirL0fty/dev-mentor` or the new-issue page in their browser.
 
 Before proposing a line, read the file it would go in. If the rule is already there and clearly written, but still broken in recent chats, that is the finding: propose the check that would enforce it, not a second copy.
 

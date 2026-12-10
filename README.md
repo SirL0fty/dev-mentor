@@ -78,6 +78,7 @@ On first use, `mentor` asks a few quick setup questions (about a minute). If you
 | `draw it` · `map` | The whole flow as a map, at any level; for a change, before and after with what changed marked. |
 | `in the console` | The click path for the step just shown, for when you'd rather use the cloud console than a command. |
 | `reset settings` | Back to defaults, or run setup again. |
+| `export settings` · `import settings` | Carry your settings, and your newest look-back report if you want, to another machine as one block. Importing shows each change and asks first. |
 
 If you saved a profile, changes are saved automatically to the same place and the AI tells you in one line. Each change is also logged in `settings-history.md` next to it, so `revert` can undo it. Asking about settings never changes them. Then it shows the step you were on again, in your new settings, so you carry on from where you left off.
 
@@ -182,6 +183,7 @@ Or give it a ticket: **"Help me build this one step at a time. I'll write the co
 | `lessons` | List your saved lessons with where you got to. |
 | `export lesson` | Turn a lesson into a learning note in **Notion**, **Obsidian** or a Markdown folder. `export all lessons` does them all. |
 | `save note` | Add one entry to your learning log (in the same place as exports) when something clicked, a fix taught you what to check, or a decision is worth remembering. Dev Mentor offers this at good stopping points. |
+| `what should I practise?` | Up to three learning-log entries you haven't yet done on your own, oldest first. Pick one to practise it with `learn`; when the exercise works, it offers to move that entry up a rung. |
 | `delete lesson <name>` | Remove one (asks first). |
 | `look back` · `look back monthly` · `stop looking back` | Find what you keep asking or correcting across past chats; run it on a schedule where your assistant has one; cancel the schedule. |
 
