@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.27.0
+
+### Minor Changes
+
+- [#22](https://github.com/SirL0fty/dev-mentor/pull/22) [`f29b7b5`](https://github.com/SirL0fty/dev-mentor/commit/f29b7b5ce00729b3f07d07fa0be3b356fafd40a5) - `look-back` drafts a bug report for Dev Mentor when a pattern comes from a skill breaking its own rule, filed only if you ask.
+
+- [#22](https://github.com/SirL0fty/dev-mentor/pull/22) [`f29b7b5`](https://github.com/SirL0fty/dev-mentor/commit/f29b7b5ce00729b3f07d07fa0be3b356fafd40a5) - `export settings` and `import settings` carry your global settings, and your newest look-back report if you want, to another machine; importing shows each change and asks first.
+
+- [#22](https://github.com/SirL0fty/dev-mentor/pull/22) [`f29b7b5`](https://github.com/SirL0fty/dev-mentor/commit/f29b7b5ce00729b3f07d07fa0be3b356fafd40a5) - `what should I practise?` reads your learning log back, offers up to three entries you have not yet done on your own, and moves one up a rung once you have practised it.
+
+### Patch Changes
+
+- [#22](https://github.com/SirL0fty/dev-mentor/pull/22) [`f29b7b5`](https://github.com/SirL0fty/dev-mentor/commit/f29b7b5ce00729b3f07d07fa0be3b356fafd40a5) - Add scripted behaviour checks: `bun run behaviour` sends a set of cases to a model and checks each reply against what the skill guides promise.
+
+- [#22](https://github.com/SirL0fty/dev-mentor/pull/22) [`f29b7b5`](https://github.com/SirL0fty/dev-mentor/commit/f29b7b5ce00729b3f07d07fa0be3b356fafd40a5) - The repo check now shows how many tokens mentor-style costs in every conversation, and warns when it or a skill grows too large.
+
 ## 0.26.0
 
 ### Minor Changes
