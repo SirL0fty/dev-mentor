@@ -183,6 +183,7 @@ Or give it a ticket: **"Help me build this one step at a time. I'll write the co
 | `lessons` | List your saved lessons with where you got to. |
 | `export lesson` | Turn a lesson into a learning note in **Notion**, **Obsidian** or a Markdown folder. `export all lessons` does them all. |
 | `save note` | Add one entry to your learning log (in the same place as exports) when something clicked, a fix taught you what to check, or a decision is worth remembering. Dev Mentor offers this at good stopping points. |
+| `what should I practise?` | Up to three learning-log entries you haven't yet done on your own, oldest first. Pick one to practise it with `learn`; when the exercise works, it offers to move that entry up a rung. |
 | `delete lesson <name>` | Remove one (asks first). |
 | `look back` · `look back monthly` · `stop looking back` | Find what you keep asking or correcting across past chats; run it on a schedule where your assistant has one; cancel the schedule. |
 

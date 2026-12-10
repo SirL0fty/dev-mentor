@@ -110,6 +110,7 @@ Never invent files, tickets, or bugs. If the project is empty or unavailable, sa
 | `explain` | How existing code works |
 | `coach` | Build a feature or fix a ticket, step by step, with before → after on every edit and checks shown for your level, run by you or the AI (project preflight first) |
 | `learn` | A concept or technology, with or without a repo |
+| `learn`, from the learning log | `what should I practise?`: an entry not yet at `repeated solo` (see **Saved lessons** below) |
 | `review` | Understand a colleague's PR so they can review it |
 | `walkthrough` | Tour changes that are already done |
 | `architect` | Compare designs and trade-offs after confirming the system context (repo plus any diagrams or docs), with the simplest proposed design for build or storage questions, starting from what already exists |
@@ -209,6 +210,7 @@ Each lesson is its own file in the project: `.dev-mentor/lessons/<short-name>.md
 - **Old saves:** if `.dev-mentor/lesson.md` exists, treat it as one more saved lesson; the first time it's resumed or saved, move it to `.dev-mentor/lessons/<short-name>.md` and say so.
 - **`export lesson`** (also `export lesson <name>`, `export all lessons`): read [export.md](references/export.md). It writes a learning note to Notion, Obsidian or a Markdown folder.
 - **`save note`:** read [export.md](references/export.md) (**Save a note**). It adds one entry to the person's learning log in the same destination.
+- **`what should I practise?`** (also `practise`, `practice`): read [export.md](references/export.md) (**Practise from the log**). It offers up to three log entries not yet at `repeated solo` and runs `learn` on the one they pick.
 
 ## 5. Watch a PR
 
