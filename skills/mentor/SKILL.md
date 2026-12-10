@@ -1,6 +1,6 @@
 ---
 name: mentor
-description: Start here. Onboards the person, sets how Dev Mentor talks to them (experience level, tone, pace, build mode such as guided, copy, AI-written, spec or OpenSpec, and ADHD mode), suggests where to start in this codebase, routes to the right workflow, saves and resumes several lessons, exports lessons as notes to Notion, Obsidian or Markdown, offers to save moments worth keeping to a learning log, and watches a PR's comments and CI. Use for "help", "where do I start?", "settings", "what are my settings?", "revert", "save", "save note", "resume", "lessons", "export lesson", or any mentoring request without a chosen workflow. (Dev Mentor)
+description: Start here. Onboarding and settings, where to start in a codebase, routing to the right workflow, saved lessons, exports, a learning log and PR watching. Use for "help", "where do I start?", "settings", "what are my settings?", "revert", "save", "save note", "resume", "lessons", "export lesson", "set up standards", "watch this PR", or any mentoring request without a chosen workflow. (Dev Mentor)
 ---
 
 # Mentor

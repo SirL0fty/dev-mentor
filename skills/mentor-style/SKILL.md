@@ -1,6 +1,6 @@
 ---
 name: mentor-style
-description: Shared style settings (experience level, tone, pace, build mode, ADHD mode), what each level sees in every example (the evidence and how much it's explained), who runs tests and commands, and ground rules used by every Dev Mentor skill. Load it before the first reply of any Dev Mentor workflow, or when the person says warmer, more direct, simpler, more technical, faster, slower, ADHD mode on or off, plain words, or catch me up. (Dev Mentor)
+description: Shared settings and ground rules for every Dev Mentor skill; load it before the first reply of any Dev Mentor workflow. Use for "warmer", "more direct", "simpler", "more technical", "faster", "slower", "ADHD mode on", "ADHD mode off", "plain words" or "catch me up". (Dev Mentor)
 ---
 
 # Mentor style

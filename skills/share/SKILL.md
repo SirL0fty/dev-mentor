@@ -1,6 +1,6 @@
 ---
 name: share
-description: Share a plan before building it (for a colleague or senior dev to review), a short message for the team (a Slack or Teams reply, a standup update, a question for a senior), a lesson as a learning note for Notion or Obsidian, or the outcome of a debate, challenge or review as a decision record (ADR) for a person or the team. Outcome records keep every reviewer's position, disagreement and open question instead of turning them into a new plan. Sends as an HTML file (optionally password-protected), the Markdown file, or in a tool you already use. Use for "share this plan with my senior", "write me a Slack message", "give me a reply", "what do I say at standup", "share this lesson", "share this outcome", or "write up this debate as an ADR". (Dev Mentor)
+description: Write up work for other people (a plan for review, a Slack, Teams or standup message, a lesson note, or an outcome as an ADR) as HTML, Markdown or in a connected tool. Use for "share this plan with my senior", "write me a Slack message", "give me a reply", "what do I say at standup", "share this lesson", "share this outcome" or "write up this debate as an ADR". (Dev Mentor)
 ---
 
 # Share

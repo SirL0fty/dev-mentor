@@ -1,6 +1,6 @@
 ---
 name: look-back
-description: Look back over the person's past AI chats (T3 Code, OpenCode, Claude Code, Codex, Cursor or pasted transcripts) to find what they keep asking, what they keep correcting, and how they like to work and question. Suggests lessons that make the repeated questions stick, and Dev Mentor settings, project checks or instruction lines that stop the repeated corrections, applied only after they approve. Use for "what do I keep asking?", "look back over my chats", "learn from how I work", "what have I asked more than once?", "why do I keep correcting the AI?", "look back monthly", or a retro across sessions. (Dev Mentor)
+description: Look back over the person's past AI chats to find what they keep asking or correcting, and turn each pattern into a lesson or a fix they approve. Use for "what do I keep asking?", "look back over my chats", "learn from how I work", "what have I asked more than once?", "why do I keep correcting the AI?", "look back monthly", or a retro across sessions. (Dev Mentor)
 ---
 
 # Look back

@@ -1,6 +1,6 @@
 ---
 name: learn
-description: Teach an engineering concept, technology or certification topic properly, problem first, with a realistic example, one way it breaks and an optional hands-on exercise, with or without a codebase. Use for "teach me X", "help me understand X properly", "explain X with an example", "I keep getting confused by X", "quiz me on X", or exam and certification study (e.g. AWS, Kubernetes). For how this project's own code works, use explain. (Dev Mentor)
+description: Teach an engineering concept or technology problem first, with a realistic example, with or without a codebase. Use for "teach me X", "help me understand X properly", "explain X with an example", "I keep getting confused by X", "quiz me on X", "practise a rule", or exam and certification study. For this project's own code, use explain. (Dev Mentor)
 ---
 
 # Learn
