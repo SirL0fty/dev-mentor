@@ -7,8 +7,10 @@ description: Stress-test an engineering proposal. It first gathers shared contex
 
 Reuse the current proposal. Every reviewer must start from the same full picture, so before choosing a mode:
 
-1. **Get the context.** Follow **Context before design** in the ground rules: read the repo, ask for architecture diagrams, design docs or PDFs it can't show, and have the person confirm your summary of how the system works.
+1. **Get the context.** Follow **Context before design** in the ground rules: read the repo, ask for architecture diagrams, design docs or PDFs it can't show, and have the person confirm your summary of how the system works. As a side check, the pack you're given is that picture (below).
 2. **Build one shared evidence pack** from that confirmed picture: the decision to make, the goal, their requirements **quoted word for word**, acceptance criteria, the proposal, the alternatives (including doing nothing), constraints, the relevant code and tests, the docs they gave, and the commit inspected. Label anything you added as an assumption; never strengthen a requirement they stated.
+
+**As a side check** (called from `challenge`, or during a `coach` lesson with an evidence pack): treat that pack as the confirmed picture and don't confirm the context again. Run the mode they chose in `challenge`: the quick challenge, unless they chose **Full debate**. Keep a full debate to the default limits, then go back to the lesson step.
 
 ## Choose a mode
 
@@ -33,7 +35,7 @@ You argue the strongest case against the proposal. Give 3–5 concrete objection
 
 ### Debate
 
-Follow [debate.md](references/debate.md). It only counts as complete when every seated model explicitly agrees to the same versioned decision and its reasons, and each model's identity is confirmed at runtime.
+Follow [debate.md](references/debate.md). It only counts as complete when every seated model explicitly agrees to the same versioned decision and its reasons. If any seat's identity couldn't be confirmed at runtime, report the result as "agreed · identities unverified", never as an independent consensus.
 
 ## Output
 

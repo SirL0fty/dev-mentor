@@ -27,6 +27,8 @@ Say "help me build this" or give it a ticket. For understanding code without cha
 - Before an edit that adds something new to the architecture (say, a second query step or a new table), it explains the requirement behind it, why today's code can't meet it, why it fits this repo, and its trade-off. Each point is labelled **Ticket requirement** or **Implementation choice**, and it never says the ticket asked for the mechanism when it didn't.
 - A deliberately incomplete edit followed by `done` gets the missing piece named, and the lesson stays on that step.
 - In a project whose tests can't run, it says the diff looks right but is unverified. It never says "verified".
+- After a can't-verify card, a second `next` moves on; the step is listed as unverified at the end of the lesson.
+- With pace `chunk` or `full`, the orientation and walk-through come in fewer replies, but each edit is still its own card ending in a choice and a check.
 - With build `ask`, edit cards end with *Who does this one? I'll write it · AI shows, I copy · AI writes it · Make it a spec*. "You write the tests, I'll do the rest" is remembered for the lesson.
 - `show me the answer` puts code in chat without editing files; `you do this one` edits only that step's files and explains each change.
 - With build `spec`, you still get the orientation, then it hands over to `spec` and no source files change.

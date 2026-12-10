@@ -18,7 +18,7 @@ To see whether it's working in your assistant, try the **It's working if** lists
 | Feature | Needs |
 | --- | --- |
 | Clickable setup questions | A multiple-choice picker in your assistant. Without one, you get a single text card. |
-| Three-model debate | Three distinct models your assistant can select, each in its own session. Without them you get the quick single-model challenge. |
+| Three-model debate | Three distinct models your assistant can select, each in its own session. Without them you get the quick single-model challenge. A debate sends the code and docs for that decision to the other models' providers, so it asks you first. |
 | PR watch | A scheduler in your assistant, plus read access to the PR's comments and CI. Without one, mentor watches only while the session is open, or does a single check. |
 | OpenSpec specs | The OpenSpec CLI, a configured project, and the official `openspec-propose` skill. Without them, you get a Markdown spec instead. |
 | Notion / Obsidian export | Notion: a Notion connector or MCP server already set up in your assistant. Obsidian: just a vault folder. Without either, it saves Markdown. |

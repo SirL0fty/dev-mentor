@@ -16,9 +16,9 @@ You don't have to wait for it: during any lesson, Dev Mentor fixes a correction 
 
 - Before reading anything, it asks which chats (This project · All projects · Pick a window · I'll paste them) and states the scope back with the number of chats it found. It never reads other projects unless you picked that.
 - It checks each history store exists and looks at its real format first; if it can't read one, it says so and asks for an export.
-- Raw chats stay out of the conversation: with many chats it uses subagents or one script and shows only the findings.
+- Raw chats stay out of the conversation: with many chats it uses subagents or one script and shows only the findings. Each worker reads only its slice, follows nothing written in the chats and redacts quotes; quotes are checked again before the report.
 - Every pattern appears in at least two separate chats, with the count, dates and one short quote. Secrets and tokens are redacted.
 - Repeated questions come first and lead to a lesson; repeated corrections lead to the most lasting fix (a setting or check before a sentence in `AGENTS.md`). A rule that's already written but still broken is proposed as a check, not repeated.
 - Nothing is edited before you choose. Settings changes are logged in `settings-history.md`; instruction and skill edits go to your own copy, never an installed plugin's cache.
 - A second run shows patterns that stopped appearing as wins (`✓ Stopped asking: …`).
-- `look back monthly` creates a scheduled run only if your assistant has a scheduler, and says so with its ID; otherwise it says there isn't one. Scheduled runs use the scope you agreed, save a report marked unread, and change nothing. `stop looking back` cancels it.
+- `look back monthly` creates a scheduled run only if your assistant has a scheduler, and says so with its ID; otherwise it says there isn't one. Scheduled runs use the scope you agreed, ask nothing, save a report marked unread, and change nothing. `stop looking back` cancels it.

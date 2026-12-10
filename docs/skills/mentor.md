@@ -18,11 +18,13 @@ Say `use mentor`, or ask for help without naming a skill. Reach for it when you 
 - If you arrive with a task, there's no questionnaire: one "I'll pitch this…" line, then the task.
 - `settings` (or "what settings do I have?") shows every setting in one table, with the label you picked, its saved line, every choice and where it's saved. Then it asks what to change (Everything, or one area). `change tone` asks only that question; `reset settings` offers defaults or setup again.
 - Asking to see your settings or their choices changes nothing. If one reply would change two settings, it shows both as before → after and asks first.
-- Every change adds a line to `settings-history.md` next to the profile. `revert` offers Last change, One setting, Everything or Cancel; `revert build` puts back only build; `revert all` puts back everything changed in this conversation. A revert is logged too, so it can be undone.
-- `change output` to Markdown spec saves `build: spec` in your profile; there's no separate `output` line.
+- Every change adds a line to `settings-history.md` next to the profile. `revert` offers Last change, One setting, Everything or Cancel; `revert build` puts back only build; `revert all` puts back everything changed in this conversation. A revert is logged too, so it can be undone. After **Don't save**, `revert` still works from the changes kept in the conversation.
+- `change output` to Markdown spec saves `build: spec` in your profile; there's no separate `output` line. `change output` back to Write code asks the Build question again and says why.
 - After a change, one line says which file it saved to, then the step you were on comes back in the new style without moving on.
 - Saving for "All my projects" writes `~/.dev-mentor/profile.md`, and a different repo uses it without asking again. A project `.dev-mentor/profile.md` overrides only the lines it contains.
 - `save` on three different lessons leaves three files in `.dev-mentor/lessons/`; `resume` asks which one, most recent first, with your step; `resume <name>` skips the question.
 - `export lesson` asks where once, writes a learning note (goal, where to start, flow, what you learned, what's open), and a second export updates the same note or Notion page. Without Notion connected, it says so and offers Obsidian or Markdown.
+- The first export or `save note` from a project with no `export` line of its own asks once whether that destination is right for this project. Notes leave out secrets, customer data and colleagues' names, and use repo-relative paths.
+- A PR watch only reads and alerts: even with build `ai`, it edits nothing until you pick an item in the conversation. Log excerpts it shows have secrets left out.
 - `save note` adds one dated entry to a single `Learning log` note in your export destination (or under `## Learning log` in a note you name), reads it back, and returns to your step. Saving the same lesson again updates its progress instead of adding a duplicate.
 - Asking for something that isn't in the project names the project and what it searched, then offers Build it here / Different project / Point me to it.
