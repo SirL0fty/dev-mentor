@@ -12,6 +12,8 @@ docs/skills/<name>.md           guide per skill, ending in "It's working if"
 scripts/check.mjs               repo checks (CI runs this)
 scripts/behaviour.mjs           behaviour checks against a model (run by hand)
 evals/cases/<name>.md           one behaviour case each
+scripts/triggers.mjs            trigger checks: which skill a description picks (run by hand)
+evals/triggers.yaml             trigger cases
 scripts/sync-version.mjs        copies the version into the plugin manifests
 scripts/link-skills.sh          live-test your checkout in your assistant
 scripts/install-check.sh        link and unlink every skill in a throwaway HOME (CI runs this)
@@ -80,8 +82,22 @@ Help me add a dark mode toggle. It's in /Users/sam/code/recipes, which has no Gi
 
 **Prove it can fail.** A new case should fail on the release before its rule existed. Run it with `--ref <that tag> --case <name> --show`, which reads the skills with `git show` from that ref instead of from disk (a reference file missing there is skipped). If it passes there too, its patterns are too loose: tighten them until it fails on the old text and still passes on yours.
 
+## Trigger checks
+
+A tool picks which skill to load from its one-line `description` alone. `bun run triggers` checks that the descriptions still pick the right skill: it shows a model every skill's name and description, the way a tool's skill list does, and for each case in `evals/triggers.yaml` asks which one skill it would load first, or none. Run it whenever you change a description, and add a case when you add a phrase people say.
+
+```bash
+bun run triggers --dry                  # print the prompt and the number of calls; no model call
+bun run triggers                        # every case, full descriptions
+bun run triggers --truncate 140         # every description cut to 140 characters, as a tool with a small skill budget might
+bun run triggers --truncate 140 --decoys  # also 20 unrelated made-up skills competing, as on a crowded machine
+bun run triggers --ref v0.27.0          # the descriptions as they were at a tag or commit
+```
+
+A case is `{ say: "what the person types", expect: <skill> }`; `expect` can list more than one skill where both are reasonable, or be `none` (decoy names are allowed too, for phrases that must not pick a Dev Mentor skill). About 13 messages go in each call, answered as JSON; a missing or malformed answer counts as a failure. It uses the same backends, model and `BEHAVIOUR_MODEL` override as `bun run behaviour`. All three of the full, `--truncate 140` and `--truncate 140 --decoys` runs should pass before you push a description change.
+
 ## Before opening a PR
 
 1. Try the **It's working if** items in the [skill guide](docs/skills/README.md) for what you changed, in a fresh session. If you change how a skill behaves, update its guide too.
-2. Run `bun install` once (with the Bun version in `package.json`'s `packageManager`: an older Bun can't read `bun.lock`), then `bun run check`. It fails on a skill folder without a SKILL.md, a broken skill header (for example a `: ` in a description, or one not ending in `(Dev Mentor)`), a SKILL.md over 500 lines, a missing or malformed `agents/openai.yaml`, a "Style and ground rules" section that is missing from mentor or differs from the others, a picker with more than 4 options or a header over 12 characters, a guide missing **What it does**, **When to reach for it** or **It's working if**, a plugin manifest that isn't valid JSON, mismatched versions, broken links, or a skill missing from the README, the guide index or mentor's routing table. CI runs the same check on pushes to `main` and on pull requests. When it passes it also prints mentor-style's size in estimated tokens, since it loads in every conversation, and the total length of the skill descriptions, since every installed skill's description loads in every session. It warns with `!` past 12k tokens for mentor-style, past 5,000 characters for the descriptions, or for a SKILL.md past 400 lines; `bun scripts/check.mjs --sizes` lists every skill and reference file, largest first.
+2. Run `bun install` once (with the Bun version in `package.json`'s `packageManager`: an older Bun can't read `bun.lock`), then `bun run check`. It fails on a skill folder without a SKILL.md, a broken skill header (for example a `: ` in a description, or one not ending in `(Dev Mentor)`), a SKILL.md over 500 lines, a missing or malformed `agents/openai.yaml`, a "Style and ground rules" section that is missing from mentor or differs from the others, a picker with more than 4 options or a header over 12 characters, a guide missing **What it does**, **When to reach for it** or **It's working if**, a plugin manifest that isn't valid JSON, mismatched versions, broken links, or a skill missing from the README, the guide index or mentor's routing table. CI runs the same check on pushes to `main` and on pull requests. When it passes it also prints mentor-style's size in estimated tokens, since it loads in every conversation, and the total length of the skill descriptions, since every installed skill's description loads in every session. It warns with `!` past 12k tokens for mentor-style, past 3,200 characters for the descriptions in total or 400 for any one, or for a SKILL.md past 400 lines; `bun scripts/check.mjs --sizes` lists every skill and reference file, largest first.
 3. Run `bunx changeset` and describe the change in one line. Don't edit version numbers or `CHANGELOG.md` by hand: when your PR merges, the Release workflow bumps the version, updates the changelog, tags it and creates the GitHub release.

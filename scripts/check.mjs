@@ -7,7 +7,7 @@
 // pickers keep to 4 options and short headers, guides have their three headings,
 // and the plugin manifests parse as JSON. When it passes, it prints mentor-style's size and the
 // total length of the skill descriptions, and warns (without failing) when mentor-style, the
-// descriptions or a SKILL.md are getting large.
+// descriptions (in total or any one) or a SKILL.md are getting large.
 // `--sizes` prints every SKILL.md and reference file, largest first, and runs no checks.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -19,6 +19,7 @@ import { parse } from "yaml";
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 const descriptionChars = [];
+const longDescriptions = [];
 const fail = (msg) => errors.push(msg);
 
 // Sizes: tokens are estimated as characters ÷ 4.
@@ -80,6 +81,7 @@ for (const name of skills) {
   else {
     const d = meta.description;
     descriptionChars.push(d.length);
+    if (d.length > 400) longDescriptions.push(`${file}: ${d.length}`);
     if (d.length > 1024) fail(`${file}: description is ${d.length} characters (max 1024)`);
     if (d.includes("\n")) fail(`${file}: description must be one line`);
     if (!d.trimEnd().endsWith("(Dev Mentor)")) fail(`${file}: description must end with "(Dev Mentor)"`);
@@ -188,7 +190,8 @@ if (errors.length) {
 const styleText = readFileSync(join(repo, "skills/mentor-style/SKILL.md"), "utf8");
 const descTotal = descriptionChars.reduce((n, c) => n + c, 0);
 console.log(`mentor-style: ${lineCount(styleText)} lines, ${kTokens(styleText)} (always loaded) · descriptions: ${descTotal} characters (loaded in every session)`);
-if (descTotal > 5000) console.log(`! skill descriptions total ${descTotal} characters, over 5,000: they load in every session of anyone with the pack installed, so trim them to what picks the skill`);
+if (descTotal > 3200) console.log(`! skill descriptions total ${descTotal} characters, over 3,200: they load in every session of anyone with the pack installed, so trim them to what picks the skill`);
+for (const d of longDescriptions) console.log(`! ${d} description characters, over 400: tools with a small skill budget cut it short, so lead with the trigger phrases and trim the rest`);
 if (tokens(styleText) > 12000) console.log(`! mentor-style is ${kTokens(styleText)}, over 12k: it loads in every conversation, so move rarely needed detail to references/`);
 for (const name of skills) {
   const lines = lineCount(readFileSync(join(repo, `skills/${name}/SKILL.md`), "utf8"));
