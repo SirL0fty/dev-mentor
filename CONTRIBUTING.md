@@ -49,6 +49,7 @@ bun run behaviour --dry               # prompt size per case; no model call
 bun run behaviour --case coach-no-git # one case
 bun run behaviour                     # every case
 bun run behaviour --case coach-no-git --show  # also print the full reply
+bun run behaviour --ref v0.25.0       # read the skills as they were at a tag or commit
 ```
 
 Use `--show` when writing a case, to read what the model actually said: a pass only means the patterns matched.
@@ -73,6 +74,8 @@ Help me add a dark mode toggle. It's in /Users/sam/code/recipes, which has no Gi
 ```
 
 `skills` are loaded after mentor-style, with the `references/` files they link. `profile` is shown as the person's saved settings. Patterns are case-insensitive regular expressions: match a key phrase the skill gives word for word, not a whole sentence. For an earlier exchange, write turns under `## Person` and `## AI` headings, ending with `## Person`. If a case fails, read the reply before changing the pattern: a skill whose text a model misreads is the finding.
+
+**Prove it can fail.** A new case should fail on the release before its rule existed. Run it with `--ref <that tag> --case <name> --show`, which reads the skills with `git show` from that ref instead of from disk (a reference file missing there is skipped). If it passes there too, its patterns are too loose: tighten them until it fails on the old text and still passes on yours.
 
 ## Before opening a PR
 

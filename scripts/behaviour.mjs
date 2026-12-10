@@ -7,6 +7,8 @@
 //   bun run behaviour --case <name>   run one case
 //   bun run behaviour --dry           show each case's prompt size; no model call
 //   bun run behaviour --show          also print every reply in full, pass or fail
+//   bun run behaviour --ref <git ref> read the skills as they were at that ref (e.g. --ref v0.25.0),
+//                                     to prove a case fails on text without its rule
 //
 // Backend: the Anthropic API when ANTHROPIC_API_KEY is set (model from BEHAVIOUR_MODEL),
 // otherwise the local `claude` CLI in print mode. Exit 1 on a failing case, 2 with no backend.
@@ -25,7 +27,27 @@ const args = process.argv.slice(2);
 const dry = args.includes("--dry");
 const show = args.includes("--show");
 const indent = (text) => `    ${text.replace(/\n/g, "\n    ")}`;
-const only = args.includes("--case") ? args[args.indexOf("--case") + 1] : null;
+const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
+const only = flag("--case");
+const ref = flag("--ref");
+
+// Skill text comes from disk, or with --ref from `git show <ref>:<path>`; null when the file isn't there.
+const readSkillFile = (path) => {
+  if (!ref) return existsSync(join(repo, path)) ? readFileSync(join(repo, path), "utf8") : null;
+  try {
+    return execFileSync("git", ["show", `${ref}:${path}`], { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  } catch {
+    return null;
+  }
+};
+if (ref) {
+  try {
+    execFileSync("git", ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { cwd: repo, stdio: "ignore" });
+  } catch {
+    console.error(`✗ no git ref called "${ref}"`);
+    process.exit(1);
+  }
+}
 
 const PREAMBLE = `You are the AI in a conversation with a person who uses Dev Mentor, inside their coding assistant.
 The Dev Mentor skills below are already loaded: wherever a skill says to call the Skill tool with the name of a skill included here, follow that skill's text directly.
@@ -56,14 +78,17 @@ const parseTurns = (body, file) => {
 };
 
 // System prompt: preamble, mentor-style first, then the named skills, each with the references/*.md it links.
+// A reference missing at --ref is skipped.
 const skillText = (name) => {
-  const file = join(repo, `skills/${name}/SKILL.md`);
-  if (!existsSync(file)) throw new Error(`no skill called "${name}"`);
-  const text = readFileSync(file, "utf8");
+  const text = readSkillFile(`skills/${name}/SKILL.md`);
+  if (text === null) throw new Error(`no skill called "${name}"${ref ? ` at ${ref}` : ""}`);
   const refs = [...new Set([...text.matchAll(/\]\((references\/[^)#\s]+\.md)/g)].map((m) => m[1]))];
   return [
     `<skill name="${name}">\n${text}\n</skill>`,
-    ...refs.map((ref) => `<file path="skills/${name}/${ref}">\n${readFileSync(join(repo, `skills/${name}/${ref}`), "utf8")}\n</file>`),
+    ...refs
+      .map((path) => [path, readSkillFile(`skills/${name}/${path}`)])
+      .filter(([, body]) => body !== null)
+      .map(([path, body]) => `<file path="skills/${name}/${path}">\n${body}\n</file>`),
   ].join("\n\n");
 };
 
@@ -128,7 +153,7 @@ if (dry) {
     const chars = systemPrompt(c).length + c.turns.reduce((n, t) => n + t.content.length, 0);
     console.log(`· ${c.name}: ${[...new Set(["mentor-style", ...c.skills])].join(", ")} · ${c.turns.length} turn(s) · ${chars} characters, ~${(chars / 4000).toFixed(1)}k tokens`);
   }
-  console.log(`✓ ${cases.length} cases assembled; no model called.`);
+  console.log(`✓ ${cases.length} cases assembled${ref ? ` from skills at ${ref}` : ""}; no model called.`);
   process.exit(0);
 }
 
@@ -137,7 +162,7 @@ if (!backend) {
   console.error("✗ No model to run against: set ANTHROPIC_API_KEY, or install the claude CLI (it needs print mode, --system-prompt and --tools).");
   process.exit(2);
 }
-console.log(`Running ${cases.length} case(s) with ${model} via the ${backend.name}.`);
+console.log(`Running ${cases.length} case(s) with ${model} via the ${backend.name}, skills ${ref ? `at ${ref}` : "from the working tree"}.`);
 
 let failed = 0;
 for (const c of cases) {
