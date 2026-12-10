@@ -48,7 +48,10 @@ That removes the links and restores the installed copies. Don't run `npx skills 
 bun run behaviour --dry               # prompt size per case; no model call
 bun run behaviour --case coach-no-git # one case
 bun run behaviour                     # every case
+bun run behaviour --case coach-no-git --show  # also print the full reply
 ```
+
+Use `--show` when writing a case, to read what the model actually said: a pass only means the patterns matched.
 
 It uses the Anthropic API when `ANTHROPIC_API_KEY` is set (model from `BEHAVIOUR_MODEL`, default `claude-sonnet-5-5`), otherwise the `claude` CLI if it's installed. Every run costs model usage, and a model can word things differently from run to run, so it's manual: run it when you change how a skill behaves, not on every push. Maintainers can also run it from the **Behaviour** workflow in GitHub Actions.
 

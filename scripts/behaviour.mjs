@@ -6,6 +6,7 @@
 //   bun run behaviour                 run every case
 //   bun run behaviour --case <name>   run one case
 //   bun run behaviour --dry           show each case's prompt size; no model call
+//   bun run behaviour --show          also print every reply in full, pass or fail
 //
 // Backend: the Anthropic API when ANTHROPIC_API_KEY is set (model from BEHAVIOUR_MODEL),
 // otherwise the local `claude` CLI in print mode. Exit 1 on a failing case, 2 with no backend.
@@ -22,6 +23,8 @@ const casesDir = join(repo, "evals/cases");
 const model = process.env.BEHAVIOUR_MODEL || "claude-sonnet-5-5";
 const args = process.argv.slice(2);
 const dry = args.includes("--dry");
+const show = args.includes("--show");
+const indent = (text) => `    ${text.replace(/\n/g, "\n    ")}`;
 const only = args.includes("--case") ? args[args.indexOf("--case") + 1] : null;
 
 const PREAMBLE = `You are the AI in a conversation with a person who uses Dev Mentor, inside their coding assistant.
@@ -150,13 +153,15 @@ for (const c of cases) {
   const present = c.must_not.filter((p) => new RegExp(p, "i").test(reply));
   if (!missing.length && !present.length) {
     console.log(`✓ ${c.name} (${used})`);
+    if (show) console.log(indent(reply));
     continue;
   }
   failed++;
   console.log(`✗ ${c.name} (${used})`);
   for (const p of missing) console.log(`  missing:   /${p}/i`);
   for (const p of present) console.log(`  must not:  /${p}/i`);
-  console.log(`  reply: ${reply.slice(0, 400).replace(/\n/g, "\n         ")}`);
+  if (show) console.log(indent(reply));
+  else console.log(`  reply: ${reply.slice(0, 400).replace(/\n/g, "\n         ")}`);
 }
 
 console.log(failed ? `✗ ${failed} of ${cases.length} cases failed.` : `✓ ${cases.length} cases passed.`);
