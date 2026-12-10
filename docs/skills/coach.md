@@ -30,6 +30,8 @@ Say "help me build this" or give it a ticket. For understanding code without cha
 - After a can't-verify card, a second `next` moves on; the step is listed as unverified at the end of the lesson.
 - With pace `chunk` or `full`, the orientation and walk-through come in fewer replies, but each edit is still its own card ending in a choice and a check.
 - With build `ask`, edit cards end with *Who does this one? I'll write it · AI shows, I copy · AI writes it · Make it a spec*. "You write the tests, I'll do the rest" is remembered for the lesson.
+- With build `me`, each edit card says where (and how you'd find that file yourself), points to an existing example in the repo to match, says what to write with your part as a hint, and why, with the language's idiom and any team rule. It asks at most one question, and only when the answer changes what you type. After `done`, the check says how your code differs from the example.
+- `where does this go?` (or "which file?") at any point gives the file, why it's that one and how to find it, without moving the lesson on.
 - With build `me`, asking for the exact code shows it in chat without editing files; `you do this one` edits only that step's files and explains each change.
 - With build `spec`, you still get the orientation, then it hands over to `spec` and no source files change.
 - Before the AI edits anything, it lists the files it will touch and why, and asks first if that's more than the step needs. Afterwards it lists what actually changed.

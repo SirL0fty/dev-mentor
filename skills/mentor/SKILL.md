@@ -43,11 +43,11 @@ Use these headers, questions, labels and descriptions **word for word**; don't r
 - A few steps · A small batch of steps per reply.
 - Everything · The whole explanation or plan at once.
 
-**4 · Build** · Who makes each edit? You'll always see where to start and why first.
-- Choose each time (default) · At each edit, you pick: write it, copy it, or let the AI do it.
-- I write, AI guides · You type the code. The AI gives hints and checks your work.
-- AI shows, I copy · The AI shows the code with a line-by-line explanation. You paste it in.
-- AI writes, explains · The AI edits the files, then explains what changed and why.
+**4 · Build** · Who types the code? The AI always shows you where to start and why first.
+- Choose each time (default) · You pick for each edit.
+- I type, AI guides me · The AI shows which file, an example to match, and what to write. You type it and the AI checks it.
+- AI shows, I copy · The AI shows the finished code, explained line by line. You copy it in.
+- AI writes, explains · The AI makes the edit and explains each change.
 
 **5 · Output** · Write code now, or plan it first?
 - Write code (default) · Build it in the codebase.
@@ -72,8 +72,8 @@ If there's no picker, send this card and wait:
 >    a) Brand new to code · b) Vibe coder: I build with AI, the code is still fuzzy · c) Junior, under 2 years · d) Mid-level · e) Senior · f) Lead or principal
 > 2. **Tone:** 1 blunt · 2 direct · 3 balanced · 4 warm · 5 extra warm
 > 3. **How much per reply?** a) One step, then wait · b) A few steps · c) The whole thing
-> 4. **How do you want to build?** You'll always see where to start and why first. Then:
->    a) Ask me at each step · b) I write it, the AI guides me · c) The AI shows code, I copy it · d) The AI writes it and explains · e) Write the plan as a document (a spec) instead of code · f) Write the plan in OpenSpec, a planning format some teams use
+> 4. **Who types the code?** The AI always shows you where to start and why first. Then:
+>    a) Choose each time · b) I type, the AI guides me: which file, an example to match, what to write · c) The AI shows the finished code, I copy it in · d) The AI writes it and explains each change · e) Write the plan as a document (a spec) instead of code · f) Write the plan in OpenSpec, a planning format some teams use
 > 5. **ADHD mode:** on · off. *On* means each reply starts with the one thing to do, shows where you are (step 3 of 5), gives a time estimate, ticks off finished steps, and parks side topics.
 >
 > You can change any of these later, or per task: "you write the tests, I'll do the rest".
@@ -138,7 +138,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
   > | Experience | Vibe coder (`level: vibe`) | New to code · Vibe coder · Junior · Mid-level · Senior · Lead or principal | all projects |
   > | Tone | Direct (`warmth: 2`) | Blunt · Direct · Balanced · Warm · Extra warm | all projects |
   > | Pace | One step (`pace: step`) | One step · A few steps · Everything | all projects |
-  > | Build | AI shows, I copy (`build: copy`) | Choose each time · I write, AI guides · AI shows, I copy · AI writes, explains · Markdown spec · OpenSpec change | all projects |
+  > | Build | AI shows, I copy (`build: copy`) | Choose each time · I type, AI guides me · AI shows, I copy · AI writes, explains · Markdown spec · OpenSpec change | all projects |
   > | ADHD mode | On (`adhd: on`) | On · Off | all projects |
   > | Save prompts | On (default) | On · Off | not saved |
   > | Always show | Diagram (`always show: diagram`) | Diagram · Console steps · nothing | all projects |

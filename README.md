@@ -59,7 +59,7 @@ On first use, `mentor` asks a few quick setup questions (about a minute). If you
 | **Experience** | brand new · vibe coder · junior · mid-level · senior · lead or principal | `simpler`, `more technical`, `set level lead` |
 | **Tone** | 1 blunt · 2 direct · 3 balanced · 4 warm · 5 extra warm | `warmer`, `more direct` |
 | **Pace** | one step, then wait · a few steps · the whole thing | `slower`, `faster` |
-| **Build** | choose each time · I write, AI guides · AI shows, I copy · AI writes, explains | `you do this one`, `you write the tests` |
+| **Build** | choose each time · I type, AI guides me (which file, an example to match, what to write; you type it) · AI shows, I copy · AI writes, explains | `you do this one`, `you write the tests` |
 | **Output** | write code · Markdown spec · OpenSpec change | `build spec`, `change output` |
 | **ADHD mode** | off · on | `ADHD mode on`, `ADHD mode off` |
 | **Save prompts** | on · off: offers to save a moment worth keeping to your learning log | `save prompts off`, `stop asking` |
@@ -195,6 +195,7 @@ Or give it a ticket: **"Help me build this one step at a time. I'll write the co
 | `done` | Check my edit (it reads your diff and runs a quick test). |
 | `why` · `example` · `more detail` | Ask about this step without moving on. Any question works the same way. |
 | `plain words` | Say this step again with no jargon (your settings stay the same). |
+| `where does this go?` · `which file?` | The file to change, why it's that one, and how to find it yourself next time. |
 | `draw it` · `map` | The whole flow as a map; for a change, before and after with what changed marked. |
 | `you do this one` | The AI makes this edit. |
 | `just tell me` | Explain and show changes without editing anything, until you say go ahead. |
