@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.28.1
+
+### Patch Changes
+
+- [#24](https://github.com/SirL0fty/dev-mentor/pull/24) [`77b7b50`](https://github.com/SirL0fty/dev-mentor/commit/77b7b5098484004cf482c90750ff2d26101822eb) - Shorter skill descriptions that lead with the phrases people say, so the right skill still loads when a coding tool with many skills installed cuts descriptions short.
+
 ## 0.28.0
 
 ### Minor Changes
