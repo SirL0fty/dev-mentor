@@ -51,8 +51,8 @@ Use these headers, questions, labels and descriptions **word for word**; don't r
 
 **5 · Output** · Write code now, or plan it first?
 - Write code (default) · Build it in the codebase.
-- Markdown spec · The AI writes a spec document instead of code.
-- OpenSpec change · The AI creates an OpenSpec change instead of code.
+- Markdown spec · The AI writes the plan as a document (a spec) instead of code.
+- OpenSpec change · The AI writes the plan in OpenSpec, a planning format some teams use, instead of code.
 
 **6 · ADHD mode** · Turn on ADHD mode?
 - Off · Normal replies.
@@ -73,7 +73,7 @@ If there's no picker, send this card and wait:
 > 2. **Tone:** 1 blunt · 2 direct · 3 balanced · 4 warm · 5 extra warm
 > 3. **How much per reply?** a) One step, then wait · b) A few steps · c) The whole thing
 > 4. **How do you want to build?** You'll always see where to start and why first. Then:
->    a) Ask me at each step · b) I write it, the AI guides me · c) The AI shows code, I copy it · d) The AI writes it and explains · e) Write a spec instead of code · f) Write an OpenSpec change instead of code
+>    a) Ask me at each step · b) I write it, the AI guides me · c) The AI shows code, I copy it · d) The AI writes it and explains · e) Write the plan as a document (a spec) instead of code · f) Write the plan in OpenSpec, a planning format some teams use
 > 5. **ADHD mode:** on · off. *On* means each reply starts with the one thing to do, shows where you are (step 3 of 5), gives a time estimate, ticks off finished steps, and parks side topics.
 >
 > You can change any of these later, or per task: "you write the tests, I'll do the rest".
@@ -84,12 +84,14 @@ Then confirm the settings in one line and ask once where to save them, with the 
 
 **Save** · Save these settings?
 - All my projects (default) · Saved in `~/.dev-mentor/profile.md` in your home folder.
-- Just this project · Saved in `.dev-mentor/profile.md` here; overrides your global settings.
+- Just this project · Saved in `.dev-mentor/profile.md` here; it wins over your all-projects settings.
 - Don't save · Use them for this conversation only.
 
 Only write a file if they pick one. For Just this project, write only the lines that differ from `~/.dev-mentor/profile.md` (all of them if there's no global file), so global changes still apply here. Say exactly which file you wrote, with its full path. Then go to step 2.
 
 ## 2. Find a starting point
+
+**`help`** (also "what can I say?") shows the everyday commands for their level, one line each, then the current step again if a lesson is on. At `new` and `vibe`, at most seven, in plain words: `next`, `done`, `plain words`, `draw it`, `just tell me`, `save`, and asking any question. At `junior` and up, about ten, adding `you do this one`, `is this right?`, `catch me up` and `settings`. End with one line: *"Say `help all` for everything."* `help all` lists every command, grouped as the README's **Things you can say** tables are. Neither moves the lesson on.
 
 If they have a task, route it (step 3). If not, look briefly at the real project (README, manifest, a shallow file listing, `git status`, one or two entry points and their tests). Then offer up to three prompts they can copy, recommended one first, each naming a real file or behaviour you actually inspected:
 

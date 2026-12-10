@@ -6,6 +6,18 @@
 
 Dev Mentor is a set of skills for your AI coding assistant. It helps you find your way around a codebase, plan a feature, build it one step at a time, and check your work. It adapts to you, whether you're vibe coding your first app or you're a principal engineer reviewing a design.
 
+## New to coding? Start here
+
+You don't need to know any coding words to use this. Dev Mentor works inside an AI assistant that can see your project, and it explains each step in plain words before anything changes. You decide who types each change: you, or the AI. Nothing is sent or published unless you ask.
+
+To install, open a terminal in your project and run `npx skills add SirL0fty/dev-mentor` (it needs [Node.js](https://nodejs.org)). Then open your AI assistant and say one of these:
+
+- `help`: what you can say, in plain words.
+- `where do I start?`: it looks at your project and suggests a first thing to try.
+- `simpler`: explains everything at a gentler level from now on.
+- `what does that mean?`: ask about any word or step; it answers without moving on.
+- `draw it`: shows how the parts connect as a small map.
+
 ## What it looks like
 
 ```text
@@ -174,32 +186,40 @@ Or give it a ticket: **"Help me build this one step at a time. I'll write the co
 
 ### Things you can say
 
-| During a lesson | |
+**Everyday**
+
+| Say | What happens |
 | --- | --- |
-| `done` | Check my edit (it reads your diff and runs a quick test). |
+| `help` | The commands worth knowing at your level. `help all` shows every one. |
 | `next` / `back` | Move between steps. |
-| `why` · `example` · `more detail` · `help` | Ask about this step without moving on. |
-| `you do this one` | The AI makes this edit. |
-| `write me a Slack reply` · `what do I say at standup?` | A short message in your voice, ready to copy (it never sends anything). |
-| `just tell me` | Explain and show changes without editing anything, until you say go ahead. |
+| `done` | Check my edit (it reads your diff and runs a quick test). |
+| `why` · `example` · `more detail` | Ask about this step without moving on. Any question works the same way. |
 | `plain words` | Say this step again with no jargon (your settings stay the same). |
+| `draw it` · `map` | The whole flow as a map; for a change, before and after with what changed marked. |
+| `you do this one` | The AI makes this edit. |
+| `just tell me` | Explain and show changes without editing anything, until you say go ahead. |
+| `is this right?` · `challenge this` | Check the last recommendation against your code, and offer a second opinion (a quick challenge or a full debate) if it looks weak. |
+| `save` · `resume` | Save this lesson, and pick one back up later; asks which if you have several. `resume pagination` goes straight there. |
+| `settings` | See every setting and change any of them. |
+
+**Everything else**
+
+| Say | What happens |
+| --- | --- |
 | `catch me up` | What's waiting on you and what changed since your last message, then back to your step. |
 | `why was it built like this?` | The commits and PRs behind the code, with the authors' own reasons. |
-| `is this right?` · `challenge this` | Check the last recommendation against your code, and offer a second opinion (a quick challenge or a full debate) if it looks weak. |
+| `write me a Slack reply` · `what do I say at standup?` | A short message in your voice, ready to copy (it never sends anything). |
 | `skip predictions` | Stop being asked to predict the next value, for the rest of the lesson. |
 | `set up standards` | Tell it where your team's coding standards live: in the repo, a folder or a link. |
 | `practise a rule` · `quiz me on <ID>` | A short diff to judge against one of your team's rules: does it break it, and why? |
-
-| Lessons | |
-| --- | --- |
-| `save` | Save this lesson. Each one gets its own file in `.dev-mentor/lessons/`, so you can have several. |
-| `resume` | Pick one back up; asks which if you have several. `resume pagination` goes straight there. |
-| `lessons` | List your saved lessons with where you got to. |
+| `lessons` | List your saved lessons with where you got to. Each one has its own file in `.dev-mentor/lessons/`. |
 | `export lesson` | Turn a lesson into a learning note in **Notion**, **Obsidian** or a Markdown folder. `export all lessons` does them all. |
 | `save note` | Add one entry to your learning log (in the same place as exports) when something clicked, a fix taught you what to check, or a decision is worth remembering. Dev Mentor offers this at good stopping points. |
 | `what should I practise?` | Up to three learning-log entries you haven't yet done on your own, oldest first. Pick one to practise it with `learn`; when the exercise works, it offers to move that entry up a rung. |
 | `delete lesson <name>` | Remove one (asks first). |
 | `look back` · `look back monthly` · `stop looking back` | Find what you keep asking or correcting across past chats; run it on a schedule where your assistant has one; cancel the schedule. |
+
+The settings commands are in [Make it yours](#make-it-yours).
 
 If what you ask about isn't in the project, it tells you which project it looked in and asks whether to build it as a new feature, switch project, or point it to the right file.
 
