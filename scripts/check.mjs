@@ -168,7 +168,8 @@ for (const file of walk(join(repo, "skills"))) {
   });
 }
 
-for (const file of walk(repo)) {
+// Behaviour cases quote chat replies whose links point into made-up checkouts, so they're skipped.
+for (const file of walk(repo).filter((f) => !relative(repo, f).startsWith("evals/cases/"))) {
   const text = readFileSync(file, "utf8").replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
   for (const [, target] of text.matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
     if (/^[a-z]+:/.test(target) || target.includes("<")) continue;
