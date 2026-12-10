@@ -1,6 +1,6 @@
 ---
 name: coach
-description: Guide someone through building a feature or fixing a ticket in their own codebase, one checked step at a time. Use for "help me build this", "I'll write the code", or a ticket to implement. (Dev Mentor)
+description: Build a feature or fix a ticket in your own codebase, guided one checked step at a time. Use for "help me build this", "I'll write the code", "walk me through this ticket", or a ticket to implement. (Dev Mentor)
 ---
 
 # Coach

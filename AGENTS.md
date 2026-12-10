@@ -23,7 +23,7 @@ Update all of these in the same change:
 
 - **One home per rule.** Settings and ground rules live in `mentor-style`; other skills end with the short "Style and ground rules" section that calls it. Never copy rules between skills.
 - **Calling another skill:** write `call the Skill tool with "name"`, not a `../other-skill/` link.
-- **Descriptions:** one line, under 1024 characters, ending in `(Dev Mentor)`, with the phrases people actually say. Never `: ` (colon then space) in a description: it breaks the YAML header and the skill fails to install.
+- **Descriptions:** one line, under 1024 characters, ending in `(Dev Mentor)`, with the phrases people actually say. Never `: ` (colon then space) in a description: it breaks the YAML header and the skill fails to install. Lead with what it's for and the strongest trigger phrases, because tools may cut a description short; run `bun run triggers` after changing one.
 - **Picker questions:** at most 4 options, headers of 12 characters or fewer, labels and descriptions given word for word. In labels "I" is the person; in descriptions "you" is the person; the assistant is always "the AI".
 - Say what to do, not only what not to do. Show an example rather than describing one. Cut any rule that doesn't change behaviour.
 

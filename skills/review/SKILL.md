@@ -1,6 +1,6 @@
 ---
 name: review
-description: Help someone understand a colleague's pull request well enough to review it themselves. Read-only; never posts. Use for "help me review this PR", "what is this PR doing?", "is this PR safe to approve?", a PR link, or an unfamiliar diff from someone else. For your own finished changes, use walkthrough. (Dev Mentor)
+description: Understand a colleague's pull request well enough to review it yourself. Use for "help me review this PR", "what is this PR doing?", "is this PR safe to approve?", or their PR link. Read-only; never posts. (Dev Mentor)
 ---
 
 # Review

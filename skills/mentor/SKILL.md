@@ -1,6 +1,6 @@
 ---
 name: mentor
-description: Start here. Onboarding and settings, where to start in a codebase, routing to the right workflow, saved lessons, exports, a learning log and PR watching. Use for "help", "where do I start?", "settings", "what are my settings?", "revert", "save", "save note", "resume", "lessons", "export lesson", "set up standards", "watch this PR", or any mentoring request without a chosen workflow. (Dev Mentor)
+description: Start here. Use for "help", "where do I start?", settings ("warmer", "ADHD mode on", "revert"), "watch this PR", "save note", "resume", "export lesson", "set up standards", "lessons", or any mentoring request without a chosen workflow. Onboarding, routing to the right workflow, saved lessons and exports, a learning log, PR watching. (Dev Mentor)
 ---
 
 # Mentor

@@ -1,6 +1,6 @@
 ---
 name: walkthrough
-description: Tour changes that are already finished (your branch, a commit range or a PR you wrote) in the order the code runs. Read-only. Use for "walk me through what changed", "explain my branch", "what did we just build?" or "help me present this change". To review someone else's PR, use review. (Dev Mentor)
+description: Tour changes you already finished (your branch or your own PR) step by step. Use for "walk me through what changed", "explain my branch", "what did we just build?", "help me present this change". Read-only. (Dev Mentor)
 ---
 
 # Walkthrough

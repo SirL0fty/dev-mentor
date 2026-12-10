@@ -1,6 +1,6 @@
 ---
 name: look-back
-description: Look back over the person's past AI chats to find what they keep asking or correcting, and turn each pattern into a lesson or a fix they approve. Use for "what do I keep asking?", "look back over my chats", "learn from how I work", "what have I asked more than once?", "why do I keep correcting the AI?", "look back monthly", or a retro across sessions. (Dev Mentor)
+description: Find what you keep asking or correcting across past AI chats. Use for "what do I keep asking?", "look back over my chats", "why do I keep correcting the AI?", "look back monthly"; turns it into lessons. (Dev Mentor)
 ---
 
 # Look back

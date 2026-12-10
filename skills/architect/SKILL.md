@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Compare two or three technical approaches and recommend one, with the simplest concrete design for a build or storage question; can record an ADR. Use for "how should we design this?", "A or B?", "which approach is better?", "should this be a queue or a cron job?" or "where should this logic live?". To check a recommendation, use challenge; to stress-test one, devils-advocate. (Dev Mentor)
+description: Choose between technical designs. Use for "how should we design this?", "A or B?", "should this be a queue or a cron job?", "where should this logic live?"; recommends the simplest, can record an ADR. (Dev Mentor)
 ---
 
 # Architect
