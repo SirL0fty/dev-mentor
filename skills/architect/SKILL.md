@@ -5,7 +5,7 @@ description: Compare two or three technical approaches for a feature or system (
 
 # Architect
 
-1. **Frame the decision.** Get the context first (see **Context before design** in mentor-style's design rules): read the repo, ask for diagrams or docs it can't show, and have them confirm how the system works today. Then the goal, acceptance criteria, the constraints in their own words, and what's still open. Reuse any plan you already have.
+1. **Frame the decision.** Get the context first (see **Context before design** in mentor-style's design rules): read the repo, ask for diagrams or docs it can't show, and have them confirm how the system works today. Then the goal, acceptance criteria, the constraints in their own words (the team's MUST rules that touch the decision included, quoted; see **Team standards** in mentor-style), and what's still open. Reuse any plan you already have.
 2. **Two or three real options**, starting from the simplest that could work: "keep what we have" when it's viable, then what exists plus one attribute or index (see **Simple first** in mentor-style's design rules). Compare them on the same criteria: who owns what, the contracts and data flow, how each fails, the operational cost, migration, and how you'd test it.
 3. **Map it** when boundaries matter: a small diagram of each option's components and calls.
 4. **Recommend** one option, with the reasons, the trade-offs you're accepting, and the first few build steps, each with a way to check it.

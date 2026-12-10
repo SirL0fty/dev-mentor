@@ -61,6 +61,7 @@ Prefer structure over more words: a setting, script or check works every time; a
 | Keeps correcting tone or depth | One Dev Mentor setting | "'Simpler' in 6 chats → level `mid` → `junior`" |
 | Keeps asking for the same shape of answer (a diagram, console steps) | The **always show** setting; if Dev Mentor has no value for that shape, one line in their global instructions file | "'Draw it out' in 3 chats → `always show: diagram`" |
 | Keeps correcting behaviour in one repo | A check first (lint rule, test, CI step); otherwise one line in that repo's `AGENTS.md` | "Edits on `main` in 3 chats → pre-commit hook that refuses the default branch" |
+| Keeps correcting something a team rule covers | That rule, not a new instruction line (see **Team standards** in mentor-style) | "Wrapped errors without context in 3 chats → read ABC004, then `practise a rule`" |
 | Keeps correcting behaviour everywhere | One line in the global `AGENTS.md` or `CLAUDE.md`, or a skill edit | "Asks for a Jira-named branch in 7 chats" |
 | A skill should have run but didn't | A sharper description for that skill | "Said 'is this right?' 3 times and `challenge` never ran" |
 | A Dev Mentor skill broke its own rule | A drafted issue for the Dev Mentor repo | "'I said ADHD mode on' in 3 chats with `coach` loaded → issue: coach drops the step count" |

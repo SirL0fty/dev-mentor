@@ -17,3 +17,4 @@ Say "turn this plan into a spec". For a review document instead, use `share`.
 - Asked for OpenSpec in a project without it, it names what's missing and offers Markdown. It doesn't install anything.
 - No production code changes.
 - Called directly on `main`, it runs the preflight first (*New worktree · New branch here*, then the branch name), confirms `✓ Preflight: branch <name> · <full path>`, and writes the spec in that checkout. If the preflight already ran for this lesson, it doesn't ask again.
+- Acceptance criteria cite the team's MUST rules the change has to meet, by ID.

@@ -111,6 +111,7 @@ Never invent files, tickets, or bugs. If the project is empty or unavailable, sa
 | `coach` | Build a feature or fix a ticket, step by step, with before → after on every edit and checks shown for your level, run by you or the AI (project preflight first) |
 | `learn` | A concept or technology, with or without a repo |
 | `learn`, from the learning log | `what should I practise?`: an entry not yet at `repeated solo` (see **Saved lessons** below) |
+| `learn`, from a team rule | `practise a rule` or "quiz me on <ID>": one small exercise from a rule in the team's standards |
 | `review` | Understand a colleague's PR so they can review it |
 | `walkthrough` | Tour changes that are already done |
 | `architect` | Compare designs and trade-offs after confirming the system context (repo plus any diagrams or docs), with the simplest proposed design for build or storage questions, starting from what already exists |
@@ -139,7 +140,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
   > | ADHD mode | On (`adhd: on`) | On · Off | all projects |
   > | Save prompts | On (default) | On · Off | not saved |
   > | Always show | Diagram (`always show: diagram`) | Diagram · Console steps · nothing | all projects |
-  > | Standards | not set | a folder or link to your coding standards | — |
+  > | Standards | In this repo (`AGENTS.md`, `docs/standards/`) | In this repo · A folder · A link · None yet | this project |
   > | Debate models | claude-opus-5-5 · sol-6.1 · gemini-4-argon | `set up debate models` | all projects |
   > | Debate effort | high | max · xhigh · high · medium | all projects |
   > | Export | not set | Notion · Obsidian · Markdown | — |
@@ -154,7 +155,16 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
 
   Then ask only the setup question(s) for that choice (Everything asks them all), with the same labels and descriptions as onboarding. The picker's "Other" box, or a reply like "nothing", leaves everything as it is. Without a picker, end the card with: *"Say `change tone`, `change build`… or `change everything`."*
 - **Only change what they pick**, and log every change: both rules are in mentor-style (**Changing a setting**).
-- **`change <setting>`** jumps straight to that one setup question: `change experience`, `change tone`, `change pace`, `change build`, `change output`, `change ADHD mode`, `change save prompts`, `change always show`. `change everything` (or `change settings`) runs the full setup again. `change save prompts` has no setup question: ask On · Off directly. `change always show` has no setup question: show the two values with what each does, and ask which to turn on or off.
+- **`change <setting>`** jumps straight to that one setup question: `change experience`, `change tone`, `change pace`, `change build`, `change output`, `change ADHD mode`, `change save prompts`, `change always show`, `change standards`. `change everything` (or `change settings`) runs the full setup again. `change save prompts` has no setup question: ask On · Off directly. `change always show` has no setup question: show the two values with what each does, and ask which to turn on or off. `change standards` runs `set up standards`.
+- **`set up standards`** (also `change standards`): look for the repo's own standards first (`AGENTS.md`, `CONTRIBUTING`, `docs/standards/`, `STANDARDS.md`, ADRs, lint config) and say what you found. Then ask, with the picker if there is one, word for word:
+
+  **Standards** · Where do your team's coding standards live?
+  - In this repo · The AI uses the ones it found here, as they are.
+  - A folder · You give a notes vault or a checked-out standards repo.
+  - A link · You give the web address of your standards.
+  - None yet · Nothing is saved; the AI uses what the repo shows.
+
+  For a folder or a link, save `standards: <place>` in the project's `.dev-mentor/profile.md`, since standards belong to one team or employer; use `~/.dev-mentor/profile.md` only if they ask. Several places go on one line, comma-separated. **In this repo** saves nothing. Then say how they'll be used, in one line. How they're read and cited is in **Team standards** in mentor-style.
 - **Quick commands** (`warmer`, `faster`, `ADHD mode on`…) change a setting without any questions.
 - **Pick up where you were:** once the change is saved (or they chose not to save), confirm it in one line, then show the card they were on before `settings` **again, rewritten in the new settings**, and wait for them as before. Don't move to the next step, and don't repeat the settings card. If no lesson was active, return to whatever you were doing before, or to step 2.
 - **Saving:** where each change is saved and how it's confirmed are in mentor-style (**Changing a setting**). Never copy the other settings into the project file. If both files exist and differ, the settings card shows which lines come from the project file. If there's no profile yet, ask the **Save** question above once. `save for this project` or `save globally` moves the current settings to that file. Per-step overrides like `you do this one` are never saved.
@@ -185,10 +195,10 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
   debate sharing: yes
   accepted project profiles: /Users/sam/code/shop@a1b2c3d
   export: notion Dev Mentor notes
-  standards: ~/Notes/Coding Standards
+  standards: ~/code/team-standards
   ```
 
-  It lives in `~/.dev-mentor/profile.md` for every project, or in the project's `.dev-mentor/profile.md` to override lines for that project only. `warmth` is the line for tone. `always show` is optional; mentor-style says what each value does. `accepted project profiles` lives only in `~/.dev-mentor/profile.md` and records which repo-supplied project profiles they said yes to (see **Style settings** in mentor-style). The `debate` lines are optional and only used by `devils-advocate`; `debate sharing: yes` lets a debate send this project's code and docs to other models' providers without asking, and is only ever read from or written to the project file. `standards` is optional: a folder or link to the person's coding standards, cited by the review lenses in `review` and `coach`. `set up debate models` lists the models this assistant can actually reach and helps pick three from different families.
+  It lives in `~/.dev-mentor/profile.md` for every project, or in the project's `.dev-mentor/profile.md` to override lines for that project only. `warmth` is the line for tone. `always show` is optional; mentor-style says what each value does. `accepted project profiles` lives only in `~/.dev-mentor/profile.md` and records which repo-supplied project profiles they said yes to (see **Style settings** in mentor-style). The `debate` lines are optional and only used by `devils-advocate`; `debate sharing: yes` lets a debate send this project's code and docs to other models' providers without asking, and is only ever read from or written to the project file. `standards` is optional: one or more folders or links to the team's coding standards, comma-separated, usually in the project file (see `set up standards`). `set up debate models` lists the models this assistant can actually reach and helps pick three from different families.
 
 ### Saved lessons
 

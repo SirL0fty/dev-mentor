@@ -22,7 +22,7 @@ Use what they ask for, then the project's existing spec convention, then portabl
 ## Portable spec structure
 
 - **Status and evidence:** draft or agreed, the source plan, the commit inspected, and the date.
-- **Problem and outcome:** who needs it and why, goals, what's out of scope, acceptance criteria.
+- **Problem and outcome:** who needs it and why, goals, what's out of scope, acceptance criteria, citing the team's MUST rules the change has to meet (see **Team standards** in mentor-style).
 - **Requirements:** observable behaviour with IDs (`REQ-1`…), each with an example scenario and its failure cases.
 - **Design:** the runtime path, components and contracts touched, the decisions, the alternatives and why they lost.
 - **Steps and checks:** ordered steps, each linked to the requirements it covers, with how to verify it. Keep checks already run separate from planned ones.

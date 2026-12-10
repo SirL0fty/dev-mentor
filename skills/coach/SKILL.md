@@ -43,7 +43,7 @@ Label each point **Ticket requirement** or **Implementation choice**. Never impl
 1. **Where:** the file link, line number and the exact line it goes before or after (see **Say exactly where** in mentor-style; at `new` and `vibe`, shown in place with the lines around it).
 2. **Before:** the exact lines as they are now. Re-read the file for every card; never quote it from memory.
 3. **After:** in their build mode (below).
-4. **Why** this approach fits, in one line.
+4. **Why** this approach fits, in one line, citing the one team rule that decides it when there is one (see **Team standards** in mentor-style).
 
 **Scope check.** Before the AI makes any edit, say which files it will touch and why. If that's more than the step needs, or reaches outside the ticket, ask first. After the edit, list the files that actually changed; anything not announced gets explained or undone.
 
@@ -73,7 +73,7 @@ When they say `done` (or `next` while an edit is pending):
 
 Gradually let them make the decisions: first you show the move, then you guide them with a clue, then they choose. Do this through real work, not quizzes. When the feature is done:
 
-1. **Self-review:** a short checklist from the **review lenses** in mentor-style, tied to the lines in their diff, before they ask a colleague to review.
+1. **Self-review:** a short checklist from the **review lenses** in mentor-style and the team rules that match the diff, tied to the lines in their diff, before they ask a colleague to review.
 2. **Recipe:** how you found the entry point, traced the flow, chose the first change, and checked it.
 3. **Make repeats impossible:** if they made the same kind of mistake twice in this lesson, suggest the most lasting guard: a lint rule or test the project can run, else one line in their own self-review checklist. A note to remember comes last.
 

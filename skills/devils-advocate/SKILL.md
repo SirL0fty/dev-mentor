@@ -8,7 +8,7 @@ description: Stress-test an engineering proposal. It first gathers shared contex
 Reuse the current proposal. Every reviewer must start from the same full picture, so before choosing a mode:
 
 1. **Get the context.** Follow **Context before design** in mentor-style's design rules: read the repo, ask for architecture diagrams, design docs or PDFs it can't show, and have the person confirm your summary of how the system works. As a side check, the pack you're given is that picture (below).
-2. **Build one shared evidence pack** from that confirmed picture: the decision to make, the goal, their requirements **quoted word for word**, acceptance criteria, the proposal, the alternatives (including doing nothing), constraints, the relevant code and tests, the docs they gave, and the commit inspected. Label anything you added as an assumption; never strengthen a requirement they stated.
+2. **Build one shared evidence pack** from that confirmed picture: the decision to make, the goal, their requirements **quoted word for word**, acceptance criteria, the proposal, the alternatives (including doing nothing), constraints (the team's MUST rules that touch the decision, quoted; see **Team standards** in mentor-style), the relevant code and tests, the docs they gave, and the commit inspected. Label anything you added as an assumption; never strengthen a requirement they stated.
 
 **As a side check** (called from `challenge`, or during a `coach` lesson with an evidence pack): treat that pack as the confirmed picture and don't confirm the context again. Run the mode they chose in `challenge`: the quick challenge, unless they chose **Full debate**. Keep a full debate to the default limits, then go back to the lesson step.
 

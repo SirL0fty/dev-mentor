@@ -7,7 +7,7 @@ description: Give a guided tour of changes that are already finished (your own b
 
 1. **Fix the scope.** Name the base and head commits you're comparing and which paths are included. Leave unrelated local changes out of the tour, and say what you left out.
 2. **Orient.** The old behaviour, the new behaviour, and why it changed. If the reason isn't written down, label it a guess. Show a small flow map when there's more than one step.
-3. **Tour by behaviour**, in the order the code runs. Explain where that differs from the order things were built. Trace one realistic input, then a failure or edge case. At each stop, separate what the code enforces from what was intended.
+3. **Tour by behaviour**, in the order the code runs. Explain where that differs from the order things were built. Trace one realistic input, then a failure or edge case. At each stop, separate what the code enforces from what was intended, and name the team rule when one explains a line (see **Team standards** in mentor-style).
 4. **Tests.** What's covered, what was actually run, and what's still unchecked.
 5. **Finish** with a short explanation they could give their team or lead.
 

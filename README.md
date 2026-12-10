@@ -52,7 +52,7 @@ On first use, `mentor` asks a few quick setup questions (about a minute). If you
 | **ADHD mode** | off · on | `ADHD mode on`, `ADHD mode off` |
 | **Save prompts** | on · off: offers to save a moment worth keeping to your learning log | `save prompts off`, `stop asking` |
 | **Always show** | optional: a diagram of every flow or change · console steps beside every cloud command | `always draw it`, `always show console steps`, `stop always showing diagrams` |
-| **Standards** | optional: a folder or link to your team's coding standards (an Obsidian vault works), cited when reviewing a diff | add `standards: <path>` to your profile |
+| **Standards** | optional: where your team's coding standards live, if not in the repo (see below) | `set up standards` |
 | **Debate models** | the three models `devils-advocate` uses, plus a reasoning effort | `set up debate models` |
 | **Export** | where lesson notes go: Notion · Obsidian · Markdown folder | `export lesson` asks the first time |
 
@@ -85,6 +85,18 @@ If you saved a profile, changes are saved automatically to the same place and th
 Tone changes how things are said, never the truth: problems are always stated plainly.
 
 **Where settings live:** for all your projects in `~/.dev-mentor/profile.md` (the default), or for one project in `.dev-mentor/profile.md`, which overrides only the lines it contains.
+
+## Works with your team's standards
+
+If your team has coding standards, Dev Mentor uses them in every workflow: the reason on an edit card, the checks in a review, the constraints in a design, the acceptance criteria in a spec, and practice exercises. A cited rule comes with its ID, whether it's a MUST or a SHOULD, its plain-English line and a link.
+
+Standards can live in three places, and it uses every one it finds:
+
+- **In the repo:** `AGENTS.md`, `CONTRIBUTING`, `docs/standards/`, `STANDARDS.md`, ADRs and lint config. Found by looking; nothing to set.
+- **In a folder:** a notes vault or a checked-out standards repo. A big one is never read whole: it reads the index, then searches for the rules that match the change.
+- **At a link:** a wiki or web page.
+
+Say `set up standards` to point it at a folder or link; it's saved for this project only, since standards belong to one team. Nothing is copied out: notes and exports name a rule's ID and title, never its text.
 
 ## The flow
 
@@ -175,6 +187,8 @@ Or give it a ticket: **"Help me build this one step at a time. I'll write the co
 | `why was it built like this?` | The commits and PRs behind the code, with the authors' own reasons. |
 | `is this right?` · `challenge this` | Check the last recommendation against your code, and offer a second opinion (a quick challenge or a full debate) if it looks weak. |
 | `skip predictions` | Stop being asked to predict the next value, for the rest of the lesson. |
+| `set up standards` | Tell it where your team's coding standards live: in the repo, a folder or a link. |
+| `practise a rule` · `quiz me on <ID>` | A short diff to judge against one of your team's rules: does it break it, and why? |
 
 | Lessons | |
 | --- | --- |

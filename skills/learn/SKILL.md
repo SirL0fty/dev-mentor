@@ -14,6 +14,8 @@ description: Teach an engineering concept, technology or certification topic pro
 
 For **new**, avoid stacked jargon and explain any term the first time it appears. For **lead**, focus on trade-offs, when *not* to use it, and how to teach it to others.
 
+**`practise a rule`** (also "quiz me on <ID>"): build one small exercise from a rule in the team's standards, using its "Spot it in a diff" cue: show a short diff and ask whether it breaks the rule and why (see **Team standards** in mentor-style).
+
 Quizzes are optional and never block progress. A passing exercise doesn't prove understanding, so don't claim mastery.
 
 ## Style and ground rules

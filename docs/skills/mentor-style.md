@@ -68,3 +68,7 @@ You never call it yourself. Every Dev Mentor skill loads it before its first rep
 - Opening an IDE says "sent the open request", not "opened", until you confirm.
 - With `always show: diagram` saved, an explanation of a multi-step flow includes its map without being asked; with `console steps`, a cloud command comes with its click path. With neither, they appear only when you ask.
 - Say `draw it` twice in one conversation: the second time it also offers to always show a diagram, once, and changes nothing unless you say yes. The change is logged in `settings-history.md` like any other.
+- In a repo with `docs/standards/` or a `STANDARDS.md`, its rules are cited without any setting. With a `standards:` folder of hundreds of notes, it reads only the index, then searches and opens at most three rule notes per card.
+- A cited rule shows its ID, **MUST** or **SHOULD**, its plain-English line quoted, and a link; at `new` and `vibe` the plain line comes first and MUST is explained the first time.
+- When the standards hold nothing for this change, it says what it searched for and invents no rule or ID. When the repo and the notes disagree, it says so and follows the repo.
+- A learning-log entry or look-back report that mentions a team rule gives its ID and title only, never its text.

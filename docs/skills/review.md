@@ -18,3 +18,4 @@ Say "help me review this PR" with the link. For a tour of your own finished work
 - It picks at most two review lenses (such as *retries and rollback* for a new retry loop) and names the changed line that made it pick each. With `standards:` in your profile, it cites the matching rule ID, MUST or SHOULD, and its plain-English line.
 - It finishes with goal, changed flow, key decisions, tests seen or run, gaps and questions for the author.
 - It never posts comments, approves, requests changes, resolves threads or merges.
+- Each lens it picks cites the matching rules from the team's standards (the repo's own, or a `standards:` folder or link), with ID, MUST or SHOULD and the plain-English line.

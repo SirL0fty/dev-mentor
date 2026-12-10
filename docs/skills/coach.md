@@ -36,3 +36,4 @@ Say "help me build this" or give it a ticket. For understanding code without cha
 - When the ticket doesn't say why, the first card ends with its one-line reading of the goal and *"Is that the goal?"*.
 - On a bug fix, it first traces the symptom back to where it starts (e.g. `500 ← total is None ← discount lookup ← fix here`) instead of adding a guard. With a cheap local test, the first edit is a failing test that checks what a caller sees, shown failing before the fix.
 - At the end of a feature you get a short self-review checklist tied to lines in your diff, a reusable recipe, and, if you made the same kind of mistake twice, a suggested lint rule or test to stop it happening again.
+- With team standards set up, an edit card's **Why** cites at most one rule that decides it (ID, MUST or SHOULD, its plain-English line), and the end-of-feature self-review includes the rules that match your diff.

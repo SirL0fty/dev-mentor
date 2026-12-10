@@ -28,3 +28,4 @@ You don't have to wait for it: during any lesson, Dev Mentor fixes a correction 
 - Claude Code subagent turns (`"isSidechain": true`) aren't counted as your messages.
 - Each finding says whether a Dev Mentor skill was loaded in those chats; a pattern from chats without one is routed to your global instructions file, not a skill edit.
 - A correction that shows up only in chats where a Dev Mentor skill was loaded, about the skill breaking its own rule (say, ignoring ADHD mode), becomes a drafted issue for the Dev Mentor repo, with the fields of its **Skill did the wrong thing** template filled in. Quotes are redacted, with no project names or paths. It's shown as text, and filed only if you ask, with your own `gh` or browser.
+- A correction you keep making that a team rule already covers is routed to that rule ("read ABC004, then `practise a rule`"), not to a new instruction line.
