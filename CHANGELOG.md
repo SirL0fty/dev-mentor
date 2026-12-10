@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.28.0
+
+### Minor Changes
+
+- [#23](https://github.com/SirL0fty/dev-mentor/pull/23) [`44cd165`](https://github.com/SirL0fty/dev-mentor/commit/44cd165564533939302dbd93c980fbad17cb718e) - "I type, AI guides me" is now a guided mode: each edit shows where and how to find it, an example in your repo to match, what to write and why, and checks your code against them. `where does this go?` works any time, and the Build question reads clearly from its labels alone.
+
+- [#23](https://github.com/SirL0fty/dev-mentor/pull/23) [`44cd165`](https://github.com/SirL0fty/dev-mentor/commit/44cd165564533939302dbd93c980fbad17cb718e) - mentor-style loads less in every conversation: ADHD mode and settings-change details now load only when needed. Behaviour checks group cases and use prompt caching on the API.
+
+- [#23](https://github.com/SirL0fty/dev-mentor/pull/23) [`44cd165`](https://github.com/SirL0fty/dev-mentor/commit/44cd165564533939302dbd93c980fbad17cb718e) - Easier for people new to coding: a plain-words start in the README, an Everyday command list, `help` that shows only the commands for your level (`help all` for the rest), and onboarding choices without jargon.
+
+- [#23](https://github.com/SirL0fty/dev-mentor/pull/23) [`44cd165`](https://github.com/SirL0fty/dev-mentor/commit/44cd165564533939302dbd93c980fbad17cb718e) - Shorter skill descriptions: what each skill does and the phrases that start it, so the pack costs less in every session.
+
+- [#23](https://github.com/SirL0fty/dev-mentor/pull/23) [`44cd165`](https://github.com/SirL0fty/dev-mentor/commit/44cd165564533939302dbd93c980fbad17cb718e) - Team coding standards now work across every workflow, from the repo, a notes folder or a link, read without loading them whole; `set up standards` points Dev Mentor at them and `practise a rule` drills one.
+
+### Patch Changes
+
+- [#23](https://github.com/SirL0fty/dev-mentor/pull/23) [`44cd165`](https://github.com/SirL0fty/dev-mentor/commit/44cd165564533939302dbd93c980fbad17cb718e) - Ten more behaviour cases cover the rules where a miss costs something: committed profiles, note privacy, ticket text, PR watch, preflight edge cases, unverified steps, debate sharing and failing-test-first.
+
+- [#23](https://github.com/SirL0fty/dev-mentor/pull/23) [`44cd165`](https://github.com/SirL0fty/dev-mentor/commit/44cd165564533939302dbd93c980fbad17cb718e) - Behaviour checks can run against the skills at an older release with `--ref`, to prove a case fails without its rule.
+
+- [#23](https://github.com/SirL0fty/dev-mentor/pull/23) [`44cd165`](https://github.com/SirL0fty/dev-mentor/commit/44cd165564533939302dbd93c980fbad17cb718e) - CI now checks that every skill links and unlinks cleanly on a fresh machine (`bun run install-check`).
+
+- [#23](https://github.com/SirL0fty/dev-mentor/pull/23) [`44cd165`](https://github.com/SirL0fty/dev-mentor/commit/44cd165564533939302dbd93c980fbad17cb718e) - Security: the share password is shown only in your own terminal, look-back masks secrets before any chat text is read, schedules say how to stop them, every skill treats outside text as evidence, and a new SECURITY.md explains what is read and shared.
+
 ## 0.27.0
 
 ### Minor Changes
