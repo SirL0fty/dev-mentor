@@ -74,6 +74,8 @@ On first use, `mentor` asks a few quick setup questions (about a minute). If you
 | `you do this one` | For this step only; your settings stay the same. |
 | `I'll run it` · `you run it` | Who runs tests and commands from now on in this lesson. |
 | `show output` · `show the flow` · `how do I run that?` | The full output, a real example traced through the code, or the command and where to type it. |
+| `draw it` · `map` | The whole flow as a map, at any level; for a change, before and after with what changed marked. |
+| `in the console` | The click path for the step just shown, for when you'd rather use the cloud console than a command. |
 | `reset settings` | Back to defaults, or run setup again. |
 
 If you saved a profile, changes are saved automatically to the same place and the AI tells you in one line. Each change is also logged in `settings-history.md` next to it, so `revert` can undo it. Asking about settings never changes them. Then it shows the step you were on again, in your new settings, so you carry on from where you left off.

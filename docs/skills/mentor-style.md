@@ -49,6 +49,8 @@ You never call it yourself. Every Dev Mentor skill loads it before its first rep
 - With an unread look-back report, or one over 30 days old, the first reply mentions it in one line. A quick one-off question doesn't.
 - The first time something can be run, it asks **I'll run it** or **AI runs it**, at every level including junior and senior, and remembers that for the lesson. With **I'll run it** you get the exact command and where to type it, and it reads the output you paste.
 - `show output`, `show the flow` and `how do I run that?` work at any level.
+- `draw it` (or `map`) shows the whole flow at once at any level, and stays on the same step. Asked about a change, it shows a before map and an after map with the changed part marked.
+- `in the console` gives the click path for the command or change just shown, ending with what you should see, and says so if it couldn't check the path against current docs.
 - Nothing is pushed, posted, merged or messaged unless you asked.
 - A lesson that changes code (`coach`, `spec`) never starts on the default branch. The preflight asks worktree or branch, then the name, and confirms the branch and full path first. `explain` and `learn` skip it.
 - In a repo whose default branch is `trunk` (`origin/HEAD` points to `origin/trunk`), the preflight on `trunk` doesn't offer *Stay on `trunk`*. On a feature branch in that repo, it does.
