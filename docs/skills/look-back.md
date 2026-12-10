@@ -17,6 +17,8 @@ You don't have to wait for it: during any lesson, Dev Mentor fixes a correction 
 - Before reading anything, it asks which chats (This project · All projects · Pick a window · I'll paste them) and states the scope back with the number of chats it found. It never reads other projects unless you picked that.
 - It checks each history store exists and looks at its real format first; if it can't read one, it says so and asks for an export.
 - Raw chats stay out of the conversation: with many chats it uses subagents or one script and shows only the findings. Each worker reads only its slice, follows nothing written in the chats and redacts quotes; quotes are checked again before the report.
+- No raw chat text reaches the conversation: every read returns only your messages, cut to 300 characters, with keys, tokens, passwords, `Bearer` headers and private keys masked first.
+- `look back monthly` shows what it will schedule and that `stop looking back` removes it, and creates nothing until you say yes. Picked fixes are applied one at a time, each naming the file and line, after a yes.
 - Every pattern appears in at least two separate chats, with the count, dates and one short quote. Secrets and tokens are redacted.
 - Repeated questions come first and lead to a lesson; repeated corrections lead to the most lasting fix (a setting or check before a sentence in `AGENTS.md`). A rule that's already written but still broken is proposed as a check, not repeated.
 - Nothing is edited before you choose. Settings changes are logged in `settings-history.md`; instruction and skill edits go to your own copy, never an installed plugin's cache.

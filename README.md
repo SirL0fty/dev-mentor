@@ -231,4 +231,6 @@ If what you ask about isn't in the project, it tells you which project it looked
 
 Found a skill doing the wrong thing? [Open an issue](https://github.com/SirL0fty/dev-mentor/issues/new?template=skill-misbehaved.md) with the transcript. Want to change a skill? See [CONTRIBUTING.md](CONTRIBUTING.md) and the [skill guides](docs/skills/README.md).
 
+Found a security problem? See [SECURITY.md](SECURITY.md) for what the skills read, what leaves your machine, and how to report it privately.
+
 [MIT licence](LICENSE) · By [SirL0fty](https://github.com/SirL0fty)

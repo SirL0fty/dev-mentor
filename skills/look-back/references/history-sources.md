@@ -25,6 +25,22 @@ The paths below were checked in November 2026 and can change with any update. Be
 
 Worktrees of the same project have different paths: include them when the person picks "This project".
 
+## The filter every read goes through
+
+No read prints raw chat text. Each one returns only the person's messages, cut to the first 300 characters, and masks secret shapes before output. For a Claude Code file:
+
+```bash
+jq -r 'select(.type == "user" and (.isSidechain | not)) | .message.content | strings | .[0:300]' "$file" |
+  perl -pe '
+    s/-----BEGIN [A-Z ]*PRIVATE KEY-----.*/[private key]/g;
+    s/\b(AKIA|ASIA)[A-Z0-9]{16}\b/[access key id]/g;
+    s/\bBearer\s+\S+/Bearer [masked]/gi;
+    s/\b(api[_-]?key|key|token|secret|password|passwd)(["\x27]?\s*[=:]\s*)\S+/${1}${2}[masked]/gi;
+    s/[A-Za-z0-9+\/_-]{32,}={0,2}/[long string]/g;'
+```
+
+The same masks go after any SQL query (pipe its rows through the `perl` line), and the query cuts the text itself with `substr(..., 1, 300)`. Subagents and scripts use the same filter. A quote that still looks like a secret is dropped, not shown.
+
 ## Duplicates across assistants
 
 One app can drive another: T3 Code runs OpenCode sessions, so the same message appears in both stores. Deduplicate on the normalised text (lowercase, whitespace collapsed, first ~400 characters) before counting, or every pattern looks twice as common.
@@ -34,7 +50,7 @@ One app can drive another: T3 Code runs OpenCode sessions, so the same message a
 When there are dozens of chats, return only the fields you need, for example with one read-only query that pulls the person's messages for the window:
 
 ```sql
-SELECT m.thread_id, m.created_at, json_extract(m.payload_json, '$.text') AS text
+SELECT m.thread_id, m.created_at, substr(json_extract(m.payload_json, '$.text'), 1, 300) AS text
 FROM orchestration_v2_projection_messages m
 JOIN orchestration_v2_projection_threads t ON t.thread_id = m.thread_id
 WHERE m.role = 'user'
@@ -44,4 +60,4 @@ WHERE m.role = 'user'
 ORDER BY m.created_at;
 ```
 
-Adapt it to the store's real schema. Send the rows to subagents or a script for grouping; only the findings come back to this conversation.
+Adapt it to the store's real schema, and pipe its output through the masks above. Send the rows to subagents or a script for grouping; only the findings come back to this conversation.

@@ -33,8 +33,8 @@ Say `share`, or name it: "share this plan with my senior", "write me a Slack rep
 - **When the reader asked the original question**, the report is framed as the answer to it, with no approval questions.
 - Anything that wasn't recorded says "unknown"; it never invents reasons, concessions or test results.
 - **Share** offers HTML file (default), Markdown file, and a connected tool only if this session has one. Nothing is uploaded anywhere you didn't choose.
-- Choosing **HTML file** asks whether to add a password; **No password** is the default and just gives you the file's path. With **Add a password**, the file opens in a browser, asks for the password, and shows the report. The password is shown once and never saved.
+- Choosing **HTML file** asks whether to add a password; **No password** is the default and just gives you the file's path. With **Add a password**, you get the exact command to run in your own terminal, where to type it and what you'll see; the password appears only there, never in the chat. The locked file opens in a browser, asks for the password, and shows the report.
 - Nothing is sent or published until you choose how, and it never changes who has access.
 - Saving a plan or ADR into the project runs the project preflight first; a message or a lesson note doesn't.
 - A reviewer's reply containing `<script>` shows up as text on the HTML page, not as markup, and the page loads nothing from the network.
-- After **Add a password**, it names the locked file to send, offers to delete the unlocked HTML (the Markdown stays), and says the password is still in this chat's history.
+- After **Add a password**, it names the locked file to send and offers to delete the unlocked HTML (the Markdown stays). It never runs the password script itself or asks for the password, and the script run with its output piped prints no password and exits with an error.
