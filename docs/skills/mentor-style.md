@@ -17,12 +17,12 @@ You never call it yourself. Every Dev Mentor skill loads it before its first rep
 - The same question at level `new` explains terms and commands; at `lead` it skips basics and covers trade-offs and risk.
 - With ADHD mode on, every reply starts with the action, shows `Step N of M` and a time estimate, ticks off finished steps and parks side issues. With it off, you get normal cards. The facts are the same either way.
 - With ADHD mode on, a long card (like coach's first card) arrives as several short cards, one part each, with nothing left out; code and output don't count towards the length. Each card has at most one offer or nudge.
-- `faster` with ADHD mode on says *"Saved: pace is now a few steps. It applies when ADHD mode is off."* and replies stay one step.
+- `faster` with ADHD mode on confirms the saved pace and adds *"It applies when ADHD mode is off."*; replies stay one step.
 - When a card holds something worth keeping (it clicked, a catch, a reusable move, a decision), it ends with one **Worth saving?** line naming the note and where it would go. It never offers while an edit is pending, at most once per step, and never the same note twice in a lesson. `stop asking` or `save prompts off` turns the offers off.
 - With many independent reads (every check on a PR, a month of chats) and a session that has a script tool such as Code Mode, it batches them and shows only the result, but the searches it's teaching you stay visible as normal steps.
 - `why`, `help` and questions answer without moving the lesson on; `next` then goes to the following step, never into another design workflow.
 - During a coach lesson, `architect`, `challenge` and `devils-advocate` only run when you ask or doubt a recommendation, answer that one concern, and return to the same step.
-- Before `architect` or `devils-advocate` designs anything, it asks **Context** (Add docs · Point me to it · Repo is enough) and waits for you to confirm its summary of the system.
+- Before `architect` or `devils-advocate` designs anything, it asks **Context** (Add docs · I'll point to it · Repo is enough) and waits for you to confirm its summary of the system.
 - A design starts from what already exists and climbs one rung at a time (existing structures → plus one attribute or index → one new table → more), showing the query that breaks each lower rung. It asks you before going beyond one new table.
 - A design question gets about a page first: the smallest design that fits, walked through each query you asked about. Extra machinery only appears if a stated requirement needs it.
 - Settings hold for the whole lesson: a long lesson still uses your build mode's card shape and, with ADHD mode on, `Step N of M` and a time on every card.
@@ -52,6 +52,10 @@ You never call it yourself. Every Dev Mentor skill loads it before its first rep
 - `draw it` (or `map`) shows the whole flow at once at any level, and stays on the same step. Asked about a change, it shows a before map and an after map with the changed part marked.
 - `in the console` gives the click path for the command or change just shown, ending with what you should see, and says so if it couldn't check the path against current docs.
 - Nothing is pushed, posted, merged or messaged unless you asked.
+- Any workflow about to write a file into the project (a plan, an ADR, exercise code) runs the preflight at that moment; reading and explaining never do, and files under `.dev-mentor/` don't count.
+- The first time anything is written under `.dev-mentor/` in a repo that doesn't ignore it, it suggests once adding `.dev-mentor/` to `.gitignore`.
+- Asked "are you sure that proves it?", at any level it names how far the claim got (said so · pointed at the line · walked the failure · ran it · reproduced in the app) and offers the next step up, instead of defending it.
+- A settings change is confirmed in one line naming the file and the change, e.g. *"Saved to ~/.dev-mentor/profile.md: tone is now balanced (was direct)."*
 - A lesson that changes code (`coach`, `spec`) never starts on the default branch. The preflight asks worktree or branch, then the name, and confirms the branch and full path first. `explain` and `learn` skip it.
 - In a repo whose default branch is `trunk` (`origin/HEAD` points to `origin/trunk`), the preflight on `trunk` doesn't offer *Stay on `trunk`*. On a feature branch in that repo, it does.
 - With no remote, or with `origin/HEAD` unset, the preflight on `main`, `master` or `develop` still treats it as the default branch and doesn't offer *Stay*.

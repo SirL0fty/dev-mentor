@@ -25,3 +25,5 @@ You don't have to wait for it: during any lesson, Dev Mentor fixes a correction 
 - A saved report lists what was applied. A pattern that's still here with its fix never applied is offered first, with the same fix; one whose fix was applied gets a more structural fix.
 - `look back monthly` creates a scheduled run only if your assistant has a scheduler, and says so with its ID; otherwise it says there isn't one. Scheduled runs use the scope you agreed, ask nothing, save a report marked unread, and change nothing. `stop looking back` cancels it.
 - A repeated request for a shape of answer (a diagram, console steps) is routed to the **always show** setting, not to a new guide file or a lesson.
+- Claude Code subagent turns (`"isSidechain": true`) aren't counted as your messages.
+- Each finding says whether a Dev Mentor skill was loaded in those chats; a pattern from chats without one is routed to your global instructions file, not a skill edit.

@@ -7,7 +7,7 @@ Dev Mentor is a set of Agent Skills: plain Markdown that any assistant can load.
 - `skills/<name>/SKILL.md`: one skill. `references/` only for long, rarely needed detail. `agents/openai.yaml`: Codex / ChatGPT display name and picker text.
 - `skills/mentor-style/SKILL.md`: the **only** home of the settings and ground rules.
 - `docs/skills/<name>.md`: the human guide for each skill (What it does · When to reach for it · It's working if).
-- `scripts/check.mjs`: repo checks, run by CI on every push. `.changeset/`: pending release notes.
+- `scripts/check.mjs`: repo checks, run by CI on pushes to `main` and on pull requests. `.changeset/`: pending release notes.
 - `scripts/link-skills.sh`: symlinks the skills into `~/.agents/skills` and `~/.claude/skills` for live testing; `--unlink` restores the installed copies.
 
 ## When you add, rename or change a skill
@@ -29,6 +29,6 @@ Update all of these in the same change:
 
 ## Before you push
 
-1. `bun install` once, then `bun run check`. Fix every ✗.
+1. `bun install` once, then `bun run check`. Fix every ✗. Use the Bun version in `package.json` (`packageManager`): an older Bun can't read `bun.lock`.
 2. `bunx changeset`, with one user-facing line. Never edit version numbers or `CHANGELOG.md` by hand; the Release workflow does both.
 3. Try the relevant **It's working if** items from the skill's guide in a fresh session. Run `scripts/link-skills.sh` first so your assistant uses this checkout.

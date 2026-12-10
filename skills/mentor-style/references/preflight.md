@@ -1,6 +1,6 @@
 # Project preflight
 
-Run this **before** reading code, writing the first lesson card, or opening an IDE, for any lesson that will change a project: `coach`, `spec`, or resuming either. Skip it for concepts and for read-only workflows (`explain`, `walkthrough`, `review`, `learn`, `architect`, `devils-advocate`).
+Run this **before** reading code, writing the first lesson card, or opening an IDE, for any lesson that will change a project: `coach`, `spec`, or resuming either. Any other workflow runs it at the moment it's about to write a file into the project (code in a `learn` exercise, a plan or ADR from `share` or `architect`), not at the start of a read-only conversation. Files under `.dev-mentor/` don't count. Skip it for concepts and read-only conversations (`explain`, `walkthrough`, `review`, and `learn`, `architect` or `devils-advocate` until they write).
 
 Keep it to one short card per step. Don't start the lesson until step 5.
 

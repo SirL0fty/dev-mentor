@@ -172,7 +172,8 @@ Or give it a ticket: **"Help me build this one step at a time. I'll write the co
 | `plain words` | Say this step again with no jargon (your settings stay the same). |
 | `catch me up` | What's waiting on you and what changed since your last message, then back to your step. |
 | `why was it built like this?` | The commits and PRs behind the code, with the authors' own reasons. |
-| `is this right?` · `challenge this` | Check the last recommendation against your code, and bring in a devil's advocate if it looks weak. |
+| `is this right?` · `challenge this` | Check the last recommendation against your code, and offer a second opinion (a quick challenge or a full debate) if it looks weak. |
+| `skip predictions` | Stop being asked to predict the next value, for the rest of the lesson. |
 
 | Lessons | |
 | --- | --- |
@@ -182,6 +183,7 @@ Or give it a ticket: **"Help me build this one step at a time. I'll write the co
 | `export lesson` | Turn a lesson into a learning note in **Notion**, **Obsidian** or a Markdown folder. `export all lessons` does them all. |
 | `save note` | Add one entry to your learning log (in the same place as exports) when something clicked, a fix taught you what to check, or a decision is worth remembering. Dev Mentor offers this at good stopping points. |
 | `delete lesson <name>` | Remove one (asks first). |
+| `look back` · `look back monthly` · `stop looking back` | Find what you keep asking or correcting across past chats; run it on a schedule where your assistant has one; cancel the schedule. |
 
 If what you ask about isn't in the project, it tells you which project it looked in and asks whether to build it as a new feature, switch project, or point it to the right file.
 

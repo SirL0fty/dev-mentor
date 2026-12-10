@@ -38,7 +38,7 @@ Read the person's messages first. Read the AI's reply only around a correction, 
 
 Not everything in the "user" role is the person. Drop messages an agent or the app wrote (subagent and delegation briefs such as "Act as the review sub-agent…", branch-name and title generators, context handoffs, "This session is being continued…", pasted skill files). Treat pasted Slack, Teams or email from colleagues as context they brought in, not their own words.
 
-Each finding comes back as: **kind**, a one-line summary in the person's own words, chat IDs with dates, and one quote of 15 words or fewer.
+Each finding comes back as: **kind**, a one-line summary in the person's own words, chat IDs with dates, one quote of 15 words or fewer, and whether a Dev Mentor skill was loaded in those chats (when the store shows it).
 
 Look for:
 
@@ -63,6 +63,8 @@ Prefer structure over more words: a setting, script or check works every time; a
 | Keeps correcting behaviour in one repo | A check first (lint rule, test, CI step); otherwise one line in that repo's `AGENTS.md` | "Edits on `main` in 3 chats → pre-commit hook that refuses the default branch" |
 | Keeps correcting behaviour everywhere | One line in the global `AGENTS.md` or `CLAUDE.md`, or a skill edit | "Asks for a Jira-named branch in 7 chats" |
 | A skill should have run but didn't | A sharper description for that skill | "Said 'is this right?' 3 times and `challenge` never ran" |
+
+A pattern from chats where no Dev Mentor skill was loaded goes to the person's global instructions file, since a skill edit can't reach chats that never load it.
 
 Before proposing a line, read the file it would go in. If the rule is already there and clearly written, but still broken in recent chats, that is the finding: propose the check that would enforce it, not a second copy.
 

@@ -3,7 +3,9 @@
 // skill headers parse, names match folders, descriptions follow AGENTS.md,
 // SKILL.md stays under 500 lines, metadata parses, manifests share one version,
 // relative links resolve, README, guide index and mentor routing list every skill,
-// every skill has a guide and loads mentor-style with an identical section.
+// every skill has a guide and loads mentor-style with an identical section,
+// pickers keep to 4 options and short headers, guides have their three headings,
+// and the plugin manifests parse as JSON.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -18,7 +20,12 @@ const fail = (msg) => errors.push(msg);
 // Skills
 const skills = readdirSync(join(repo, "skills"), { withFileTypes: true })
   .filter((d) => d.isDirectory())
-  .map((d) => d.name);
+  .map((d) => d.name)
+  .filter((name) => {
+    if (existsSync(join(repo, `skills/${name}/SKILL.md`))) return true;
+    fail(`skills/${name}: no SKILL.md`);
+    return false;
+  });
 
 for (const name of skills) {
   const file = `skills/${name}/SKILL.md`;
@@ -72,11 +79,17 @@ try {
 // Every skill has a guide and an index entry; every skill except mentor-style loads it
 // with the same "Style and ground rules" section, so the fallback defaults can't drift.
 const guideIndex = readFileSync(join(repo, "docs/skills/README.md"), "utf8");
-const styleSection = (text) => text.split("## Style and ground rules")[1]?.trim();
+const styleSection = (text) => text.split(/^## Style and ground rules$/m)[1]?.trim();
 const mentorText = readFileSync(join(repo, "skills/mentor/SKILL.md"), "utf8");
 const canonical = styleSection(mentorText);
+if (!canonical) fail(`skills/mentor/SKILL.md: missing "## Style and ground rules" section`);
 for (const name of skills) {
   if (!existsSync(join(repo, `docs/skills/${name}.md`))) fail(`docs/skills/${name}.md: missing guide`);
+  else {
+    const guide = readFileSync(join(repo, `docs/skills/${name}.md`), "utf8");
+    for (const heading of ["## What it does", "## When to reach for it", "## It's working if"])
+      if (!new RegExp(`^${heading}$`, "m").test(guide)) fail(`docs/skills/${name}.md: missing "${heading}"`);
+  }
   if (!guideIndex.includes(`(${name}.md)`)) fail(`docs/skills/README.md: no link to ${name}.md`);
   if (name === "mentor-style") continue;
   const text = readFileSync(join(repo, `skills/${name}/SKILL.md`), "utf8");
@@ -92,6 +105,15 @@ for (const name of skills) {
   if (!readme.includes(`(skills/${name}/SKILL.md)`)) fail(`README.md: no link to skills/${name}/SKILL.md`);
 }
 
+// Plugin manifests parse
+for (const file of ["plugin.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".cursor-plugin/plugin.json", ".cursor-plugin/marketplace.json", ".agents/plugins/marketplace.json"]) {
+  try {
+    JSON.parse(readFileSync(join(repo, file), "utf8"));
+  } catch (e) {
+    fail(`${file}: not valid JSON ${e.message.split("\n")[0]}`);
+  }
+}
+
 // Relative links in Markdown resolve
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
@@ -99,6 +121,21 @@ const walk = (dir) =>
     const p = join(dir, d.name);
     return d.isDirectory() ? walk(p) : p.endsWith(".md") ? [p] : [];
   });
+
+// Pickers: a "**Header** · question" line followed straight away by "- Label · description" options.
+for (const file of walk(join(repo, "skills"))) {
+  const lines = readFileSync(file, "utf8").split("\n").map((l) => l.trim());
+  lines.forEach((line, i) => {
+    const head = line.match(/^\*\*([^*]+)\*\* · \S/);
+    if (!head || !/^- .+ · /.test(lines[i + 1] ?? "")) return;
+    let options = 0;
+    while ((lines[i + 1 + options] ?? "").startsWith("- ")) options++;
+    const header = head[1].replace(/^\d+[a-z]? · /, "");
+    const where = `${relative(repo, file)}:${i + 1}`;
+    if (options > 4) fail(`${where}: picker "${header}" has ${options} options (max 4)`);
+    if (header.length > 12) fail(`${where}: picker header "${header}" is ${header.length} characters (max 12)`);
+  });
+}
 
 for (const file of walk(repo)) {
   const text = readFileSync(file, "utf8").replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");

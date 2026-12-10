@@ -115,7 +115,7 @@ Never invent files, tickets, or bugs. If the project is empty or unavailable, sa
 | `architect` | Compare designs and trade-offs after confirming the system context (repo plus any diagrams or docs), with the simplest proposed design for build or storage questions, starting from what already exists |
 | `challenge` | Check a recommendation (yours or another agent's) against the code before acting on it |
 | `devils-advocate` | Stress-test a proposal, with every reviewer given the same confirmed context, starting from the simplest design that works |
-| `share` | Share a plan for review, a lesson as a note, or a debate outcome as an ADR, sent as an HTML file, Markdown or a connected tool |
+| `share` | Share a plan for review, a lesson as a note, a debate outcome as an ADR, or a short Slack, Teams or standup message, sent as an HTML file, Markdown or a connected tool |
 | `spec` | Turn an agreed plan into a spec (project preflight first) |
 | `look-back` | Find what they keep asking or correcting across past chats, and turn it into lessons or one-off fixes they approve |
 
@@ -136,7 +136,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
   > | Pace | One step (`pace: step`) | One step · A few steps · Everything | all projects |
   > | Build | AI shows, I copy (`build: copy`) | Choose each time · I write, AI guides · AI shows, I copy · AI writes, explains · Markdown spec · OpenSpec change | all projects |
   > | ADHD mode | On (`adhd: on`) | On · Off | all projects |
-  > | Save prompts | On (`save prompts: on`) | On · Off | not saved |
+  > | Save prompts | On (default) | On · Off | not saved |
   > | Always show | Diagram (`always show: diagram`) | Diagram · Console steps · nothing | all projects |
   > | Standards | not set | a folder or link to your coding standards | — |
   > | Debate models | claude-opus-5-5 · sol-6.1 · gemini-4-argon | `set up debate models` | all projects |
@@ -153,10 +153,10 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
 
   Then ask only the setup question(s) for that choice (Everything asks them all), with the same labels and descriptions as onboarding. The picker's "Other" box, or a reply like "nothing", leaves everything as it is. Without a picker, end the card with: *"Say `change tone`, `change build`… or `change everything`."*
 - **Only change what they pick**, and log every change: both rules are in mentor-style (**Changing a setting**).
-- **`change <setting>`** jumps straight to that one setup question: `change experience`, `change tone`, `change pace`, `change build`, `change output`, `change ADHD mode`, `change save prompts`, `change always show`. `change everything` (or `change settings`) runs the full setup again. `change always show` has no setup question: show the two values with what each does, and ask which to turn on or off.
+- **`change <setting>`** jumps straight to that one setup question: `change experience`, `change tone`, `change pace`, `change build`, `change output`, `change ADHD mode`, `change save prompts`, `change always show`. `change everything` (or `change settings`) runs the full setup again. `change save prompts` has no setup question: ask On · Off directly. `change always show` has no setup question: show the two values with what each does, and ask which to turn on or off.
 - **Quick commands** (`warmer`, `faster`, `ADHD mode on`…) change a setting without any questions.
 - **Pick up where you were:** once the change is saved (or they chose not to save), confirm it in one line, then show the card they were on before `settings` **again, rewritten in the new settings**, and wait for them as before. Don't move to the next step, and don't repeat the settings card. If no lesson was active, return to whatever you were doing before, or to step 2.
-- **Saving:** after any change, update just that line in the file it came from: the project file if it sets that line, otherwise `~/.dev-mentor/profile.md`. Never copy the other settings into the project file. Confirm in one line naming the file and the one change (*"Saved to ~/.dev-mentor/profile.md: tone is now balanced (was direct)."*). If both files exist and differ, the settings card shows which lines come from the project file. If there's no profile yet, ask the **Save** question above once. `save for this project` or `save globally` moves the current settings to that file. Per-step overrides like `you do this one` are never saved.
+- **Saving:** where each change is saved and how it's confirmed are in mentor-style (**Changing a setting**). Never copy the other settings into the project file. If both files exist and differ, the settings card shows which lines come from the project file. If there's no profile yet, ask the **Save** question above once. `save for this project` or `save globally` moves the current settings to that file. Per-step overrides like `you do this one` are never saved.
 - **`settings history`** shows the last five lines of `settings-history.md` (mentor-style says how each change is logged).
 - **`revert`** (or "undo that", "change it back") asks, with the picker if there is one, word for word:
 
@@ -167,7 +167,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
   - Cancel · Keep the settings as they are.
 
   `revert <setting>` (e.g. `revert build`) and `revert all` skip the question. If nothing changed in this conversation, Everything means the last change, and says so. Show the result as before → after, save it the usual way, and log it in the history, so a revert can be reverted. With no profile, use the history lines kept in the conversation. With no history at all, say there's nothing to revert.
-- **`reset settings`** asks, with the picker if there is one: **Reset** · Reset your settings? · *Back to defaults* (mid-level, balanced, one step, choose each time, code, ADHD off) · *Run setup again* (ask all the questions) · *Cancel*. Update whichever profile file(s) exist. It never touches saved lessons or debate models.
+- **`reset settings`** asks, with the picker if there is one: **Reset** · Reset your settings? · *Back to defaults* (the defaults in mentor-style, save prompts and always show included) · *Run setup again* (ask all the questions) · *Cancel*. Update whichever profile file(s) exist. Standards, export, the debate lines and saved lessons are kept.
 - The profile file is plain lines, for example:
 
   ```text
@@ -191,7 +191,7 @@ Call the Skill tool with that workflow's name. If it isn't installed, say so and
 
 Each lesson is its own file in the project: `.dev-mentor/lessons/<short-name>.md`, named after the goal in a few lowercase words (`slide-navigation.md`, `pagination.md`).
 
-- **`save` / `pause`:** write the lesson's file with: a title, the goal, the workflow, the branch and checkout folder, the commit you inspected, steps done, the current step (`Step 1 of 3`), any edit you're waiting on, the next action, and the time saved. Saving the same lesson again updates its file; a different lesson gets a new file, never overwriting another. Confirm with the full path. The first time, suggest adding `.dev-mentor/` to `.gitignore`.
+- **`save` / `pause`:** write the lesson's file with: a title, the goal, the workflow, the branch and checkout folder, the commit you inspected, steps done, the current step (`Step 1 of 3`), any edit you're waiting on, the next action, and the time saved. Saving the same lesson again updates its file; a different lesson gets a new file, never overwriting another. Confirm with the full path. The first time, follow **`.dev-mentor/` stays private** in mentor-style.
 - **`resume`:** list the files in `.dev-mentor/lessons/`.
   - None: also look in `.dev-mentor/lessons/` in the other folders from `git worktree list`, since each worktree has its own. If there are none anywhere, say there are no saved lessons in this project.
   - One: pick it up straight away.

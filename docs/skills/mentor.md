@@ -27,4 +27,9 @@ Say `use mentor`, or ask for help without naming a skill. Reach for it when you 
 - The first export or `save note` from a project with no `export` line of its own asks once whether that destination is right for this project. Notes leave out secrets, customer data and colleagues' names, and use repo-relative paths.
 - A PR watch only reads and alerts: even with build `ai`, it edits nothing until you pick an item in the conversation. Log excerpts it shows have secrets left out.
 - `save note` adds one dated entry to a single `Learning log` note in your export destination (or under `## Learning log` in a note you name), reads it back, and returns to your step. Saving the same lesson again updates its progress instead of adding a duplicate.
-- Asking for something that isn't in the project names the project and what it searched, then offers Build it here / Different project / Point me to it.
+- Asking for something that isn't in the project names the project and what it searched, then offers Build it here / Different project / I'll point to it.
+- Asking about a PR's status does one check, not a watch. "Watch this PR" says the watch is active only with the scheduler's ID, and it never posts, reruns CI or merges.
+- `settings history` shows your last five settings changes.
+- `delete lesson <name>` asks you to confirm before removing that one file.
+- `reset settings` → *Back to defaults* also resets save prompts and always show, and keeps your standards, export, debate lines and saved lessons.
+- `change save prompts` asks On · Off straight away. On the settings card, an unsaved default shows as `On (default)`, not as a saved line.

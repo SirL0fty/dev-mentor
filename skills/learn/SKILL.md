@@ -9,7 +9,7 @@ description: Teach an engineering concept, technology or certification topic pro
 2. **Problem first.** Show the concrete problem the concept solves before the definition.
 3. **One realistic example**, then one way it breaks or a boundary case. If there's a repo, use a real example from it; otherwise label the example as illustrative.
 4. **Check current facts.** For anything version-specific, use up-to-date official docs, and say which version you mean.
-5. **Practise.** Offer one small exercise that uses the idea somewhere new. If it changes code in the repo, check it as the **On `done`** ground rule says: read the diff, run a small check, reply with one card.
+5. **Practise.** Offer one small exercise that uses the idea somewhere new. If it changes code in the repo, run the project preflight first (see **Project preflight first** in mentor-style), then check it as the **On `done`** ground rule says: read the diff, run a small check, reply with one card.
 6. **Finish** with a short explanation they can reuse and one practical next step.
 
 For **new**, avoid stacked jargon and explain any term the first time it appears. For **lead**, focus on trade-offs, when *not* to use it, and how to teach it to others.

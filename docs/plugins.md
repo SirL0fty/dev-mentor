@@ -155,7 +155,7 @@ npx skills add SirL0fty/dev-mentor --skill '*' --agent cursor claude-code codex 
 
 For T3 Code or OpenChamber, select the provider used inside the app. For VS Code, select your assistant extension, such as Codex or GitHub Copilot. Start a new assistant session and ask it to use Dev Mentor's `mentor` skill.
 
-The standard installer places instructions in the selected host's skill directories. It does not add a custom agent, model subscription, or background service. See [host compatibility](compatibility.md) for checked paths and remaining limits.
+The standard installer places instructions in the selected host's skill directories. It does not add a custom agent, model subscription, or background service. See [host compatibility](compatibility.md) for how to install in each assistant and which features need extra setup.
 
 
 
@@ -202,4 +202,4 @@ Start a new assistant session. Keep using the same installation scope and route.
 - **Duplicate skills:** check whether you installed both the native plugin and standalone skill copies. Choose the route you want to keep before removing the duplicate.
 - **Remote environment:** local installation does not automatically enable Dev Mentor in Grok Bot, a cloud agent, or a different machine.
 
-See [compatibility](compatibility.md) for checks actually run and host-specific limits. The [OpenAI marketplace guide](https://developers.openai.com/plugins/build/plugins) describes repository sources and desktop installation.
+See [compatibility](compatibility.md) for the install method per assistant and the features that need extra setup. The [OpenAI marketplace guide](https://developers.openai.com/plugins/build/plugins) describes repository sources and desktop installation.
