@@ -19,9 +19,9 @@ Write it as Markdown, using the project's ADR template if it has one: keep its h
 9. **Where they disagreed, and what changed.** Every material disagreement: who argued what, the evidence or argument that changed the recommendation, and how it ended. Keep these even when asked for a short version.
 10. **Claims that were corrected.** Factual claims that turned out wrong, and the evidence.
 11. **Still open.** Separate the kinds: unresolved objections, unanswered questions, assumptions, and prerequisites that must be checked. Say what would settle each. If no reviewer objects to a conditional recommendation, say exactly that; it is not "nothing remains open".
-12. **How the decision was made.** The real process (independent round, challenge rounds, ratification), the decision version voted on, and each seat's requested model, runtime-confirmed model and vote. If models couldn't be confirmed, say so.
-13. **Evidence and limits.** Repository, branch, commit, key files, and the docs and diagrams the reviewers were given. State plainly what was not done: tests, payload checks, benchmarks, implementation. Never imply they happened.
-14. **Full record.** Each reviewer's recorded replies and the exact decision text (collapsed sections on the page). Label any editorial note as editorial.
+12. **How the decision was made.** The real process (independent round, challenge rounds, ratification), the decision version voted on, and each seat's requested model, runtime-confirmed model and vote. If models couldn't be confirmed, say so. Leave session IDs out; they stay in the local debate record.
+13. **Evidence and limits.** Repository, branch, commit, key files, and the docs and diagrams the reviewers were given, named by title, not local path. State plainly what was not done: tests, payload checks, benchmarks, implementation. Never imply they happened.
+14. **Full record.** Each reviewer's recorded replies and the exact decision text (collapsed sections on the page), without session IDs or local paths. Label any editorial note as editorial.
 
 Use plain words and descriptive headings. Link to evidence where it helps. In Markdown, put the full record under a last heading.
 

@@ -60,6 +60,8 @@ Name who it's for: a person (e.g. a senior dev) or the team. Only **Ask for thei
 
 ## 3. Save it
 
+Before writing into the project, run the project preflight (see **Project preflight first** in mentor-style).
+
 1. Save where they ask. Otherwise:
    - **Plan:** `docs/plans/<feature>.md`.
    - **Outcome:** the project's existing ADR folder if it has one (`docs/adr/`, `adr/`, `docs/decisions/`), following its numbering and file naming; otherwise `docs/decisions/NNNN-<topic>.md`, numbered after the last one.

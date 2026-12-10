@@ -21,7 +21,7 @@ Say `share`, or name it: "share this plan with my senior", "write me a Slack rep
 
 - `share` on its own asks **A plan · A lesson · An outcome · A message** first. "Share this plan" or "write me a Slack reply" skips the question.
 - A message leads with the point, is one to three sentences (or up to five bullets for an update), spells out acronyms, has no local file paths, and comes in a code block. "Make it flow" changes only the flow. A question for a senior says what you traced, what you expected, what you saw and where you're stuck.
-- **A lesson** goes through `export lesson` and asks where to save it (Notion, Obsidian or a folder).
+- **A lesson** goes through `export lesson`; it asks where to save it (Notion, Obsidian or a folder) only when no export destination is saved.
 - When the outcome answered a design question, the ADR has a **Proposed design** section with each query from the question walked through it.
 - **An outcome** is saved as the next numbered ADR in the project's ADR folder, using its template if it has one, with **Status: Proposed** unless you say the team accepted it.
 - It asks what the document should do for the reader: answer their question, keep them informed, or ask for their input. Only the last adds questions for them.
@@ -35,3 +35,6 @@ Say `share`, or name it: "share this plan with my senior", "write me a Slack rep
 - **Share** offers HTML file (default), Markdown file, and a connected tool only if this session has one. Nothing is uploaded anywhere you didn't choose.
 - Choosing **HTML file** asks whether to add a password; **No password** is the default and just gives you the file's path. With **Add a password**, the file opens in a browser, asks for the password, and shows the report. The password is shown once and never saved.
 - Nothing is sent or published until you choose how, and it never changes who has access.
+- Saving a plan or ADR into the project runs the project preflight first; a message or a lesson note doesn't.
+- A reviewer's reply containing `<script>` shows up as text on the HTML page, not as markup, and the page loads nothing from the network.
+- After **Add a password**, it names the locked file to send, offers to delete the unlocked HTML (the Markdown stays), and says the password is still in this chat's history.

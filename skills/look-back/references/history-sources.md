@@ -12,7 +12,7 @@ The paths below were checked in November 2026 and can change with any update. Be
 | --- | --- | --- | --- |
 | T3 Code | `~/.t3/userdata/statev2.sqlite` | SQLite. Messages in `orchestration_v2_projection_messages`; chats in `orchestration_v2_projection_threads`; project folders in `projection_projects`. | `role = 'user'` with `json_extract(payload_json, '$.createdBy')` absent or `'user'`; text in `$.text`. Skip threads whose `$.lineage.relationshipToParent` is `'subagent'`. |
 | OpenCode | `~/.local/share/opencode/opencode.db` (older versions: JSON files under `~/.local/share/opencode/storage/`) | SQLite. `session` (has `directory`, `parent_id`), `message`, `part`. | Messages whose `data` has role `user`; their text is in the `part` rows. Skip sessions with a `parent_id` (subagents). |
-| Claude Code | `~/.claude/projects/<folder-path-with-dashes>/<session>.jsonl` | One JSON object per line. | Lines with `"type": "user"`; text in `message.content`. Skip tool results and `queue-operation` lines. |
+| Claude Code | `~/.claude/projects/<folder-path-with-dashes>/<session>.jsonl` | One JSON object per line. | Lines with `"type": "user"`; text in `message.content`. Skip tool results and `queue-operation` lines, and lines with `"isSidechain": true` (subagent turns). |
 | Codex | `~/.codex/sessions/<yyyy>/<mm>/<dd>/rollout-*.jsonl` | One JSON object per line. | User message items; check the first lines for the field names. |
 | Cursor | `~/.cursor/projects/<folder-path-with-dashes>/agent-transcripts/<id>/<id>.jsonl` | One JSON object per line, one message each. | User messages; order chats by file modification time, not by ID. |
 

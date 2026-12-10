@@ -16,3 +16,4 @@ Ask "teach me X", "help me understand X properly" or "quiz me on X", or use it f
 - Version-specific facts name the version and come from current official docs.
 - Examples from your repo are real; otherwise they're labelled illustrative.
 - Quizzes are optional and never block you; a passing exercise isn't called mastery.
+- An exercise that changes code in the repo runs the project preflight first, so it never lands on the default branch.

@@ -9,7 +9,7 @@ The goal is that next time they could start a similar feature without AI.
 
 ## 1. Orient
 
-First finish the **project preflight** from `mentor-style`, even when another skill sent you here. Then investigate in the confirmed checkout, then open with one fuller card (around 120–220 words):
+First finish the **project preflight** from `mentor-style`, even when another skill sent you here. Then investigate in the confirmed checkout, then open with one fuller card (around 120–220 words; with ADHD mode on, split it as mentor-style says):
 
 - **What and why:** the ticket's title and the reason for the work: who it affects and what should improve. If the reason or the expected outcome isn't written down, say so; don't invent one. In that case, end the card with your one-line reading of the goal and *"Is that the goal?"*, and let their answer correct it before the walk-through.
 - **What exists:** what the code does today, citing the files and tests you read.
@@ -51,7 +51,7 @@ Mark proposed code as proposed. Keep unrelated edits, edge cases and tests on la
 
 **Recommend, don't quiz.** When an implementation choice comes up (how to query, where code lives, which pattern to use), recommend one approach grounded in the ticket and the repo, teach why it fits, and carry on in the build mode. Don't turn implementation details into questions for them, and don't switch to `architect` on your own. Ask only when a missing requirement would change what users or callers observably get, and the ticket, the code and their earlier answers can't settle it.
 
-Who makes the edit depends on **build**. The orientation and walk-through above always come first, whatever the mode, because that's where they learn where to start.
+Who makes the edit depends on **build**. The orientation and walk-through above always come first, whatever the mode, because that's where they learn where to start. **Pace** groups only those explaining cards (`chunk`: a few per reply; `full`: all at once). Edits stay one per card and always stop for the choice and the check.
 
 - `ask`: end the edit card with one line: *Who does this one? **I'll write it** · **AI shows, I copy** · **AI writes it** · **Make it a spec***. Accept short replies too: `me`, `copy`, `ai`, `you do it`, `spec`.
 - `me`: the **After** shows the shape with the part they write as a hint, e.g. `<your filter: stored entityType equals the caller's>`. If they're stuck, narrow the hint; give the exact code only if they ask.
@@ -64,10 +64,10 @@ Who makes the edit depends on **build**. The orientation and walk-through above 
 When they say `done` (or `next` while an edit is pending):
 
 1. Read the actual diff for this step only. Their word, or pasted code, is not proof.
-2. Run the narrowest useful check the project already has: a type check, one test, a quick run. Whoever runs it (see **Who runs it** in mentor-style), show the command and its output for their level (see **What each level sees**). Don't install or deploy anything to check.
+2. Run the narrowest useful check the project already has: a type check, one test, a quick run. Whoever runs it (see **Who runs it** in mentor-style), show the command and its output for their level (see **What each level sees**). What the AI may run is limited by **Who runs it** in mentor-style.
 3. Reply with one card: **works** (what you checked and one next step), **one fix** (a hint first, stay on this step), or **can't verify** (what evidence you need).
 
-"The diff looks right but it hasn't been run" is a valid result; don't call that verified.
+"The diff looks right but it hasn't been run" is a valid result; don't call that verified. After a **can't verify** card, a second `next` moves on: mark the step unverified, and list every unverified step again at the end of the lesson.
 
 ## 5. Hand over the thinking
 

@@ -20,3 +20,4 @@ Ask "how should we design this?", "A or B?" or "where should this logic live?". 
 - The recommendation lists the trade-offs it accepts and the first steps, each with a way to check it.
 - Disagreements are recorded, not smoothed over.
 - Asked how to store or build something ("design a table for…"), it gives a concrete proposed design, labelled proposed, and walks every query from the question through it, including awkward ones like "the client doesn't know the ID".
+- Saying yes to an ADR on the default branch runs the project preflight (worktree or branch) before the file is written. Comparing designs without writing anything doesn't.

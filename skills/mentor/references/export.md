@@ -52,6 +52,8 @@ Use the `export` line in the profile (`~/.dev-mentor/profile.md`, or the project
 
 Then ask for the place (the Notion page, the vault folder, or the folder) and offer once to save it as the `export` line in the global profile.
 
+**Once per project.** The first time a project's notes would go somewhere and that project's own profile has no `export` line, say where and ask once: *"Notes from `shop` go to Notion · Dev Mentor notes. OK for this project?"* Yes saves `export:` in the project profile; otherwise ask for another place, or show the note without saving. Learning items from `look-back` saved with `save note` follow the same rule.
+
 ### Notion
 
 - Use only a Notion connection the person has already set up in this assistant (a Notion connector or MCP server). Check that its tools are actually available; never invent them.
@@ -96,5 +98,6 @@ Read it back, give the link in one line (*"Saved to Learning log.md in Obsidian 
 ## Always
 
 - Exporting never shares, publishes, invites anyone or changes access. If a tool would notify people, warn first.
+- Leave secrets, tokens, customer data and colleagues' names out of every note and log entry; name a role instead ("the reviewer"). Use repo-relative paths, never absolute ones, and keep snippets to the few lines that carry the lesson.
 - Read back what you saved and give its location or link. If saving failed, say so and show the note so nothing is lost.
 - Exporting doesn't move the lesson forward. Afterwards, show the step they were on again.

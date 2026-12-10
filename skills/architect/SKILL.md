@@ -5,12 +5,12 @@ description: Compare two or three technical approaches for a feature or system (
 
 # Architect
 
-1. **Frame the decision.** Get the context first (see **Context before design** in the ground rules): read the repo, ask for diagrams or docs it can't show, and have them confirm how the system works today. Then the goal, acceptance criteria, the constraints in their own words, and what's still open. Reuse any plan you already have.
-2. **Two or three real options**, starting from the simplest that could work: "keep what we have" when it's viable, then what exists plus one attribute or index (see **Simple first** in the ground rules). Compare them on the same criteria: who owns what, the contracts and data flow, how each fails, the operational cost, migration, and how you'd test it.
+1. **Frame the decision.** Get the context first (see **Context before design** in mentor-style's design rules): read the repo, ask for diagrams or docs it can't show, and have them confirm how the system works today. Then the goal, acceptance criteria, the constraints in their own words, and what's still open. Reuse any plan you already have.
+2. **Two or three real options**, starting from the simplest that could work: "keep what we have" when it's viable, then what exists plus one attribute or index (see **Simple first** in mentor-style's design rules). Compare them on the same criteria: who owns what, the contracts and data flow, how each fails, the operational cost, migration, and how you'd test it.
 3. **Map it** when boundaries matter: a small diagram of each option's components and calls.
 4. **Recommend** one option, with the reasons, the trade-offs you're accepting, and the first few build steps, each with a way to check it.
-5. **Show the design.** If the question asks how to build or store something, include the smallest proposed design that meets their stated requirements and walk every query in the question through it (see **Design questions get the smallest design that fits** in the ground rules).
-6. **Record it.** Offer a short ADR when the decision is worth keeping. Writing an ADR doesn't approve building it.
+5. **Show the design.** If the question asks how to build or store something, include the smallest proposed design that meets their stated requirements and walk every query in the question through it (see **Design questions get the smallest design that fits** in mentor-style's design rules).
+6. **Record it.** Offer a short ADR when the decision is worth keeping. Before writing it into the project, run the project preflight (see **Project preflight first** in mentor-style). Writing an ADR doesn't approve building it.
 
 Keep evidence (what the code shows), assumptions and proposals clearly apart. If people disagree, record it; don't invent agreement.
 

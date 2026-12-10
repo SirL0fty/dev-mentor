@@ -5,7 +5,7 @@ description: Check a recommendation before acting on it, whether this AI made it
 
 # Challenge
 
-Use this when the person doubts a recommendation: yours, or one pasted in from another agent. The goal is a decision they understand and trust, not a defence of the first answer. It's read-only, and it stays on the current lesson step.
+Use this when the person doubts a recommendation: yours, or one pasted in from another agent. The goal is a decision they understand and trust, not a defence of the first answer. It changes no project files, and it stays on the current lesson step.
 
 ## 1. Restate it
 
@@ -46,9 +46,16 @@ Any of these means you're questioning the recommendation:
 - an alternative looks as good or better,
 - the person still disagrees after steps 2–4.
 
-Then don't argue it out in your own head. Call the Skill tool with "devils-advocate" and give it an evidence pack: the decision, every option (including the ones from step 4), the table from step 2, the findings from step 3, and the commit. It picks the models and runs a multi-model debate where the host allows. If it can only run a single-model challenge and this session can start a subagent, run that challenge in a fresh subagent that hasn't seen your reasoning, and label it **same model, fresh context**.
+Then don't argue it out in your own head, and don't start a debate yourself. Ask once, with the picker if there is one, word for word:
 
-If nothing raised doubt, say so, and offer it once: *"Want a devil's-advocate check anyway?"*
+**Second look** · Want a second opinion on this?
+- Quick challenge (recommended) · One model argues against it here; nothing leaves this assistant.
+- Full debate · Several models review it; your code and docs for this decision go to those models' providers.
+- Leave it · Go to the verdict with what's here.
+
+For **Quick challenge** or **Full debate**, call the Skill tool with "devils-advocate", name the mode they chose, and give it an evidence pack: the decision, every option (including the ones from step 4), the table from step 2, the findings from step 3, and the commit. For the quick challenge, if this session can start a subagent, run it in a fresh subagent that hasn't seen your reasoning, and label it **same model, fresh context**.
+
+If nothing raised doubt, say so, and offer the same question once.
 
 ## 6. Verdict
 
@@ -60,7 +67,7 @@ One card, then stop:
 
 Say plainly what changed from the original recommendation and why. Then go back to the step it came from; the person chooses what's next.
 
-Never edit, commit or post anything.
+Never change project files, commit or post anything. A full debate keeps its record under `.dev-mentor/` (see devils-advocate).
 
 ## Style and ground rules
 

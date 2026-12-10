@@ -51,6 +51,7 @@ On first use, `mentor` asks a few quick setup questions (about a minute). If you
 | **Output** | write code · Markdown spec · OpenSpec change | `build spec`, `change output` |
 | **ADHD mode** | off · on | `ADHD mode on`, `ADHD mode off` |
 | **Save prompts** | on · off: offers to save a moment worth keeping to your learning log | `save prompts off`, `stop asking` |
+| **Always show** | optional: a diagram of every flow or change · console steps beside every cloud command | `always draw it`, `always show console steps`, `stop always showing diagrams` |
 | **Standards** | optional: a folder or link to your team's coding standards (an Obsidian vault works), cited when reviewing a diff | add `standards: <path>` to your profile |
 | **Debate models** | the three models `devils-advocate` uses, plus a reasoning effort | `set up debate models` |
 | **Export** | where lesson notes go: Notion · Obsidian · Markdown folder | `export lesson` asks the first time |
@@ -74,6 +75,8 @@ On first use, `mentor` asks a few quick setup questions (about a minute). If you
 | `you do this one` | For this step only; your settings stay the same. |
 | `I'll run it` · `you run it` | Who runs tests and commands from now on in this lesson. |
 | `show output` · `show the flow` · `how do I run that?` | The full output, a real example traced through the code, or the command and where to type it. |
+| `draw it` · `map` | The whole flow as a map, at any level; for a change, before and after with what changed marked. |
+| `in the console` | The click path for the step just shown, for when you'd rather use the cloud console than a command. |
 | `reset settings` | Back to defaults, or run setup again. |
 
 If you saved a profile, changes are saved automatically to the same place and the AI tells you in one line. Each change is also logged in `settings-history.md` next to it, so `revert` can undo it. Asking about settings never changes them. Then it shows the step you were on again, in your new settings, so you carry on from where you left off.
@@ -169,7 +172,8 @@ Or give it a ticket: **"Help me build this one step at a time. I'll write the co
 | `plain words` | Say this step again with no jargon (your settings stay the same). |
 | `catch me up` | What's waiting on you and what changed since your last message, then back to your step. |
 | `why was it built like this?` | The commits and PRs behind the code, with the authors' own reasons. |
-| `is this right?` · `challenge this` | Check the last recommendation against your code, and bring in a devil's advocate if it looks weak. |
+| `is this right?` · `challenge this` | Check the last recommendation against your code, and offer a second opinion (a quick challenge or a full debate) if it looks weak. |
+| `skip predictions` | Stop being asked to predict the next value, for the rest of the lesson. |
 
 | Lessons | |
 | --- | --- |
@@ -179,6 +183,7 @@ Or give it a ticket: **"Help me build this one step at a time. I'll write the co
 | `export lesson` | Turn a lesson into a learning note in **Notion**, **Obsidian** or a Markdown folder. `export all lessons` does them all. |
 | `save note` | Add one entry to your learning log (in the same place as exports) when something clicked, a fix taught you what to check, or a decision is worth remembering. Dev Mentor offers this at good stopping points. |
 | `delete lesson <name>` | Remove one (asks first). |
+| `look back` · `look back monthly` · `stop looking back` | Find what you keep asking or correcting across past chats; run it on a schedule where your assistant has one; cancel the schedule. |
 
 If what you ask about isn't in the project, it tells you which project it looked in and asks whether to build it as a new feature, switch project, or point it to the right file.
 

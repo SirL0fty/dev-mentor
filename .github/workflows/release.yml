@@ -3,7 +3,9 @@ name: Release
 # Every push to main with pending changesets becomes a release straight away:
 # bump the version, update CHANGELOG.md, commit to main, tag, and create the
 # GitHub release. Pushes made here with GITHUB_TOKEN don't start new workflow
-# runs, so the release commit doesn't trigger another release.
+# runs, so the release commit doesn't trigger another release. The check runs
+# here too, before and after the version bump, so a commit that fails it is
+# never released.
 
 on:
   push:
@@ -29,6 +31,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          create_release() {
+            awk -v heading="## $1" '$0 == heading { found = 1; next } /^## / && found { exit } found' CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
+            gh release create "v$1" --title "v$1" --notes-file "$RUNNER_TEMP/release-notes.md"
+          }
+
           # If another PR lands on main mid-run, the push is rejected. Start
           # again from the latest main. --atomic pushes the branch and tag
           # together, so a rejected push never leaves a tag behind.
@@ -37,20 +44,27 @@ jobs:
             git reset --hard origin/main
 
             if ! find .changeset -maxdepth 1 -name '*.md' ! -name README.md | grep -q .; then
+              current="$(jq -r .version package.json)"
+              if git ls-remote --exit-code --tags origin "refs/tags/v$current" >/dev/null 2>&1 \
+                && ! gh release view "v$current" >/dev/null 2>&1; then
+                echo "Tag v$current has no GitHub release; creating it."
+                create_release "$current"
+              fi
               echo "No pending changesets; nothing to release."
               exit 0
             fi
 
             bun install --frozen-lockfile
+            bun run check
             bun run version
+            bun run check
             version="$(jq -r .version package.json)"
             git add -A
             git commit -m "chore: release v$version"
             git tag -f "v$version"
 
             if git push --atomic origin HEAD:main "refs/tags/v$version"; then
-              awk -v heading="## $version" '$0 == heading { found = 1; next } /^## / && found { exit } found' CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
-              gh release create "v$version" --title "v$version" --notes-file "$RUNNER_TEMP/release-notes.md"
+              create_release "$version"
               exit 0
             fi
 
