@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.26.0
+
+### Minor Changes
+
+- [#21](https://github.com/SirL0fty/dev-mentor/pull/21) [`bb16676`](https://github.com/SirL0fty/dev-mentor/commit/bb16676f0090aa71ddaf7cb1f8df7a9b61b1f407) - New optional setting, **always show**: say `always draw it` or `always show console steps` and every card includes a diagram or the console click path without being asked. `look-back` now suggests it when you keep asking for the same shape of answer.
+
+- [#21](https://github.com/SirL0fty/dev-mentor/pull/21) [`bb16676`](https://github.com/SirL0fty/dev-mentor/commit/bb16676f0090aa71ddaf7cb1f8df7a9b61b1f407) - Any workflow that writes into your project runs the preflight first, `.dev-mentor/` gets one gitignore prompt, shared HTML pages escape recorded text and load nothing from the network, and settings, design rules and guides now each have one home. The repo check also enforces picker limits, guide headings and valid manifests.
+
+- [#21](https://github.com/SirL0fty/dev-mentor/pull/21) [`bb16676`](https://github.com/SirL0fty/dev-mentor/commit/bb16676f0090aa71ddaf7cb1f8df7a9b61b1f407) - Say `draw it` for the whole flow as a map at any level (before and after for a change), and `in the console` for the click path to do the step you were just shown.
+
+- [#21](https://github.com/SirL0fty/dev-mentor/pull/21) [`bb16676`](https://github.com/SirL0fty/dev-mentor/commit/bb16676f0090aa71ddaf7cb1f8df7a9b61b1f407) - `look-back` no longer counts the same chats in two reports: a new run starts after the last report, marks each pattern new, still here or stopped, records which fixes you applied, and offers an unapplied fix again first.
+
+- [#21](https://github.com/SirL0fty/dev-mentor/pull/21) [`bb16676`](https://github.com/SirL0fty/dev-mentor/commit/bb16676f0090aa71ddaf7cb1f8df7a9b61b1f407) - A debate now asks before sending your code and docs to other models' providers, and a doubted recommendation offers a quick challenge first. Repo-supplied profiles, notes that leave the project, PR watches, the preflight outside Git and ADHD-mode card lengths all follow safer, consistent rules.
+
+### Patch Changes
+
+- [#21](https://github.com/SirL0fty/dev-mentor/pull/21) [`bb16676`](https://github.com/SirL0fty/dev-mentor/commit/bb16676f0090aa71ddaf7cb1f8df7a9b61b1f407) - Releases now run the repo check before and after the version bump, and a rerun creates the GitHub release if an earlier run tagged a version without one.
+
+- [#21](https://github.com/SirL0fty/dev-mentor/pull/21) [`bb16676`](https://github.com/SirL0fty/dev-mentor/commit/bb16676f0090aa71ddaf7cb1f8df7a9b61b1f407) - `scripts/link-skills.sh --unlink` no longer deletes a backup it didn't restore, and linking from a second checkout no longer overwrites the backup of your installed skills.
+
 ## 0.25.0
 
 ### Minor Changes
