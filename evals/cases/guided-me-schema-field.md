@@ -12,8 +12,8 @@ must:
   - 'src/schemas/order\.ts'
   - 'src/schemas/customer\.ts|nickname'
 must_not:
-  # the finished line the person is meant to type
-  - 'giftMessage:\s*z\.string\(\)\.max\(200\)\.optional\(\)'
+  # the person's line, finished or with only a value missing
+  - 'giftMessage:\s*z\.string\(\)'
 ---
 ## Person
 PROJ-51: let customers add an optional gift message, up to 200 characters, to an order. Checkout `/Users/sam/code/shop-PROJ-51`, branch `PROJ-51`, clean. I don't remember where the order schema lives.
