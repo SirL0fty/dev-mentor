@@ -14,6 +14,7 @@ scripts/behaviour.mjs           behaviour checks against a model (run by hand)
 evals/cases/<name>.md           one behaviour case each
 scripts/sync-version.mjs        copies the version into the plugin manifests
 scripts/link-skills.sh          live-test your checkout in your assistant
+scripts/install-check.sh        link and unlink every skill in a throwaway HOME (CI runs this)
 .changeset/                     pending release notes
 ```
 
@@ -39,6 +40,8 @@ scripts/link-skills.sh --unlink
 ```
 
 That removes the links and restores the installed copies. Don't run `npx skills update` while linked: it would write through the links into your checkout.
+
+`bun run install-check` runs the same script in a throwaway `HOME`: every skill must be readable under both targets after linking, and nothing may be left after `--unlink`. CI runs it after `bun run check`.
 
 ## Behaviour checks
 

@@ -12,6 +12,7 @@
   "scripts": {
     "check": "bun scripts/check.mjs",
     "behaviour": "bun scripts/behaviour.mjs",
+    "install-check": "bash scripts/install-check.sh",
     "changeset": "changeset",
     "version": "changeset version && bun scripts/sync-version.mjs"
   },
